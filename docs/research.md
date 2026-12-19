@@ -330,37 +330,39 @@ Rule: keep Notepad's look and behaviour, and follow macOS for system integration
 
 ## 5. Feature checklist
 
+Status at the 1.0.0 release; [parity.md](parity.md) has the details.
+
 **Must**
 
-- [ ] Tabs: new, close, reorder by drag, unsaved dot, context menu (close others, to the right)
-- [ ] New, Open, Save, Save As, Save All, Print, Open Recent, Close Tab, Close Window
-- [ ] Session restore of all tabs, including unsaved text, after quit or crash
-- [ ] Undo and redo per tab
-- [ ] Find, Find next and previous, Replace, Replace all, match case, wrap around, whole word, regex
-- [ ] Go to line
-- [ ] Insert time and date (F5) and `.LOG`
-- [ ] Zoom in, out, reset, ⌘-scroll, with the percentage in the status bar
-- [ ] Word wrap and status bar toggles
-- [ ] Status bar: Ln/Col, characters (with selection), zoom, line ending picker, encoding picker, direction
-- [ ] Encodings: UTF-8 with and without BOM, UTF-16 LE and BE, ANSI, Windows-1255, ISO-8859-8; detection; Reopen with encoding
-- [ ] Line endings CRLF, LF, CR: detected, kept, switchable
-- [ ] Direction: chords (fire on release, cancelled by other keys), menu items, rebindable shortcuts, status bar toggle, toolbar button, chord off switch
-- [ ] Whole-document direction with immediate caret, alignment, and flow change
-- [ ] Insert Unicode control characters (LRM, RLM, LRE, RLE, PDF, LRO, RLO, LRI, RLI, FSI, PDI, ZWJ, ZWNJ, ALM)
-- [ ] Direction per tab, persisted in the session, plus a default direction for new documents
-- [ ] Light and dark mode with override; font chooser; Hebrew-capable default font
-- [ ] Settings window
-- [ ] Sandboxed, hardened runtime, zero permission prompts
+- [x] Tabs: new, close, reorder by drag, unsaved dot, context menu (close others, to the right)
+- [x] New, Open, Save, Save As, Save All, Print, Open Recent, Close Tab, Close Window
+- [x] Session restore of all tabs, including unsaved text, after quit or crash
+- [x] Undo and redo per tab
+- [x] Find, Find next and previous, Replace, Replace all, match case, wrap around, whole word, regex
+- [x] Go to line
+- [x] Insert time and date (F5) and `.LOG`
+- [x] Zoom in, out, reset, ⌘-scroll, with the percentage in the status bar
+- [x] Word wrap and status bar toggles
+- [x] Status bar: Ln/Col, characters (with selection), zoom, line ending picker, encoding picker, direction
+- [x] Encodings: UTF-8 with and without BOM, UTF-16 LE and BE, ANSI, Windows-1255, ISO-8859-8; detection; Reopen with encoding
+- [x] Line endings CRLF, LF, CR: detected, kept, switchable
+- [x] Direction: chords (fire on release, cancelled by other keys), menu items, rebindable shortcuts, status bar toggle, toolbar button, chord off switch
+- [x] Whole-document direction with immediate caret, alignment, and flow change
+- [x] Insert Unicode control characters (LRM, RLM, LRE, RLE, PDF, LRO, RLO, LRI, RLI, FSI, PDI, ZWJ, ZWNJ, ALM)
+- [x] Direction per tab, persisted in the session, plus a default direction for new documents
+- [x] Light and dark mode with override; font chooser; Hebrew-capable default font
+- [x] Settings window
+- [x] Sandboxed, hardened runtime, zero permission prompts
 
 **Should**
 
-- [ ] Auto direction per paragraph (first strong character), opt in
-- [ ] Input source follows direction, and direction follows input source, opt in
-- [ ] VoiceOver announcements of direction changes, accessibility labels
-- [ ] Spell check and autocorrect toggles
-- [ ] Open files from Finder, Dock, and drag and drop; default app for .txt
-- [ ] Large files: 100 MB opens without freezing, with a 1 GB limit like Notepad's
-- [ ] Original app icon, About panel
+- [x] Auto direction per paragraph (first strong character), opt in
+- [x] Input source follows direction, and direction follows input source, opt in
+- [x] VoiceOver announcements of direction changes, accessibility labels
+- [x] Spell check and autocorrect toggles
+- [x] Open files from Finder, Dock, and drag and drop; default app for .txt
+- [x] Large files: 100 MB opens without freezing, with a 1 GB limit like Notepad's
+- [x] Original app icon, About panel
 
 **Could**
 

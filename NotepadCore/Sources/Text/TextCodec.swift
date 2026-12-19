@@ -42,6 +42,14 @@ public enum TextCodec {
         defaultLineEnding: LineEnding = .lf,
         preferredLanguages: [String] = Locale.preferredLanguages
     ) -> DecodedText {
+        // Fast path: valid UTF-8 without a BOM is detected and decoded in one
+        // pass by Foundation's optimised validator.
+        if explicit == nil || explicit == .utf8, EncodingDetector.detectBOM(data) == nil,
+            EncodingDetector.detectBOMlessUTF16(data) == nil || explicit == .utf8,
+            let text = String(data: data, encoding: .utf8)
+        {
+            return makeDecoded(raw: text, encoding: .utf8, defaultLineEnding: defaultLineEnding, hadErrors: false)
+        }
         let encoding = explicit ?? EncodingDetector.detect(data)
         var body = data
         let bom = encoding.byteOrderMark
@@ -58,6 +66,10 @@ public enum TextCodec {
             hadErrors = true
             raw = lossyDecode(body, encoding: encoding, preferredLanguages: preferredLanguages)
         }
+        return makeDecoded(raw: raw, encoding: encoding, defaultLineEnding: defaultLineEnding, hadErrors: hadErrors)
+    }
+
+    private static func makeDecoded(raw: String, encoding: TextEncoding, defaultLineEnding: LineEnding, hadErrors: Bool) -> DecodedText {
         let detection = LineEnding.detect(in: raw)
         return DecodedText(
             text: LineEnding.normalizeToLF(raw),

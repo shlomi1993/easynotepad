@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint, build and test
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate the Xcode project
+        run: brew install xcodegen && xcodegen -q
+
+      - name: Lint
+        run: xcrun swift-format lint --strict -r Notepad NotepadCore NotepadTests NotepadUITests
+
+      - name: Unit and hosted tests with coverage
+        env:
+          TEST_RUNNER_NP_PERF_SCALE: "3"
+        run: |
+          xcodebuild -project Notepad.xcodeproj -scheme Notepad \
+            -destination 'platform=macOS' -derivedDataPath build/dd \
+            -resultBundlePath build/unit.xcresult -enableCodeCoverage YES \
+            CODE_SIGN_IDENTITY=- \
+            test -only-testing:NotepadCoreTests -only-testing:NotepadTests
+
+      - name: Coverage report
+        if: always()
+        run: xcrun xccov view --report --only-targets build/unit.xcresult | tee coverage.txt
+
+      - name: Release build
+        run: ./scripts/release.sh
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: notepad-${{ github.sha }}
+          path: |
+            dist/*.zip
+            coverage.txt
+          if-no-files-found: ignore
+
+  ui-tests:
+    name: UI tests
+    runs-on: macos-15
+    timeout-minutes: 45
+    # Hosted runners have a window server but UI automation there can be
+    # flaky; failures are reported without blocking the build.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen -q
+      - name: UI tests
+        run: |
+          xcodebuild -project Notepad.xcodeproj -scheme Notepad \
+            -destination 'platform=macOS' -derivedDataPath build/dd \
+            -resultBundlePath build/ui.xcresult test -only-testing:NotepadUITests
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ui-test-results
+          path: build/ui.xcresult
