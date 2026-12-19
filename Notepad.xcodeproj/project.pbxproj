@@ -11,10 +11,13 @@
 		05A51BC9010E5C83F3EF61A8 /* EditorFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76D1F8A7C195C04C81AC674F /* EditorFont.swift */; };
 		0CDF3827F51C6A3BD6A2D888 /* LineIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D30F0B87125EB535CA5B78 /* LineIndex.swift */; };
 		0D0366CCB1B231752BA81EEE /* WindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39E924A6DDB97AA8D38CB405 /* WindowController.swift */; };
+		0E60B44C8378FC62FA7BE509 /* LaunchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B90DA7A5F158F25555F77B40 /* LaunchUITests.swift */; };
 		10EB15BFE80A6F56887CCACB /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C6AF1DE794B1831114EE8AF /* AppModel.swift */; };
+		130CB726F1820B6C80525215 /* DirectionEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B58160A7CD9A0EF095DB23F /* DirectionEditorTests.swift */; };
 		140DB537DCB86C547306D6E8 /* LineEndingAndIndexTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E707F6E33885EBC436F7420 /* LineEndingAndIndexTests.swift */; };
 		1C96DDCCB95D6913C9037CDF /* NotepadCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 62077948B4CC68988A237CEC /* NotepadCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		236E65080044B3F86C830D63 /* HelpWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC8A1A9AD63B5578F902C5B8 /* HelpWindow.swift */; };
+		28D28B2C83660CDCA8D47EED /* ChordMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A56D888DCA051AA6214B1C1 /* ChordMonitorTests.swift */; };
 		2BB96D54EDA88ACEBD9472E2 /* DirectionChordDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464DD6738B20A82AD504E92E /* DirectionChordDetector.swift */; };
 		327CE0A05386011527465C1B /* DirectionStyler.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB07D8754DD0D4BFDB50CAB4 /* DirectionStyler.swift */; };
 		38BD68ED83DF7D9256320425 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 02A14A3839EECAA70765605B /* Carbon.framework */; };
@@ -22,6 +25,7 @@
 		4A4C1E6FFF97CDF0FFC1785E /* TextCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BCEB7DA1CBCC5542A2B039 /* TextCodec.swift */; };
 		4BE10E431C76E0F13ED72721 /* BidiAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 045ACE78B41354CFF9E001C4 /* BidiAnalyzer.swift */; };
 		4FBA9BC9517B8918AE124DAA /* SearchEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0B1BDC5345EBAEC381CBC /* SearchEngineTests.swift */; };
+		51E9C7A63D54D4AAD49D5345 /* EditorFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0EFB0ECEDBB886DFFF325E /* EditorFeatureTests.swift */; };
 		5E5428C6208262EF1897BE05 /* DirectionChordDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C9D3685D062A65CA7FC7A8 /* DirectionChordDetectorTests.swift */; };
 		60C80BCDB41EC15B2FA846E4 /* RecentFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A9AB583DDB0527BCC6E359C /* RecentFiles.swift */; };
 		6200684C483BC309154CC4C0 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7CF948A3C558F2A66642257 /* SessionStore.swift */; };
@@ -36,7 +40,9 @@
 		7FA8C5EF011035986347A1DB /* NotepadCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 62077948B4CC68988A237CEC /* NotepadCore.framework */; };
 		853D322378533D282B08EB05 /* LineEnding.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF56D28B1F705C9FC91BB38B /* LineEnding.swift */; };
 		876BC1D54274ACB28692200E /* SessionAndMiscTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E49165BBED7F536CB1DE0746 /* SessionAndMiscTests.swift */; };
+		88BED149E244842E63D8757A /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB111F6C39A9646206BA4BC /* TestSupport.swift */; };
 		8BB64890E39DF2BEF4010F14 /* FindModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5093BD62E9AFD178A069CF8 /* FindModel.swift */; };
+		90CA543FCD1A3FB1F4CEE8AB /* PerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7552556D21400690CD5DA89 /* PerformanceTests.swift */; };
 		91AC6DE943303732ECC09E3D /* ModifierKeysTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE365256C23199471413C908 /* ModifierKeysTests.swift */; };
 		9692EF1EC39B69E90267F152 /* UnicodeControlCharacter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C89323383E5DD672E34D402 /* UnicodeControlCharacter.swift */; };
 		9715BB45A6DB4BAAE3680E8C /* InputSourceSwitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416B147FCF7988FDFF99969D /* InputSourceSwitcher.swift */; };
@@ -164,13 +170,16 @@
 		49F6380A6147B2F3280F4DBC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		575AF2F7E1706B7D2B198DA9 /* LaunchOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchOptions.swift; sourceTree = "<group>"; };
 		5898D9F8705F5D455919CED7 /* Notepad.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Notepad.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A0EFB0ECEDBB886DFFF325E /* EditorFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorFeatureTests.swift; sourceTree = "<group>"; };
 		5E707F6E33885EBC436F7420 /* LineEndingAndIndexTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineEndingAndIndexTests.swift; sourceTree = "<group>"; };
 		62077948B4CC68988A237CEC /* NotepadCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = NotepadCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		67F7C5A6CAAB805D1D037A55 /* FindBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindBarView.swift; sourceTree = "<group>"; };
 		6A9AB583DDB0527BCC6E359C /* RecentFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentFiles.swift; sourceTree = "<group>"; };
 		6AB3CEA70E645CFCF80BD027 /* SearchEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchEngine.swift; sourceTree = "<group>"; };
+		6B58160A7CD9A0EF095DB23F /* DirectionEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionEditorTests.swift; sourceTree = "<group>"; };
 		76C3FA772074F310257474E1 /* Zoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Zoom.swift; sourceTree = "<group>"; };
 		76D1F8A7C195C04C81AC674F /* EditorFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorFont.swift; sourceTree = "<group>"; };
+		7A56D888DCA051AA6214B1C1 /* ChordMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordMonitorTests.swift; sourceTree = "<group>"; };
 		7EBF6EC66C6B7361233038E8 /* TextEncoding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEncoding.swift; sourceTree = "<group>"; };
 		8028A07F93534B014F1D44E6 /* ShortcutSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutSpec.swift; sourceTree = "<group>"; };
 		8AA13640C50D780EC3A1650F /* StatusBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarView.swift; sourceTree = "<group>"; };
@@ -180,12 +189,14 @@
 		9C8B8C9E2F84E94F7906CC02 /* TabModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabModel.swift; sourceTree = "<group>"; };
 		AC578071819100A7070FB657 /* ModifierKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifierKeys.swift; sourceTree = "<group>"; };
 		B7CF948A3C558F2A66642257 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		B90DA7A5F158F25555F77B40 /* LaunchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchUITests.swift; sourceTree = "<group>"; };
 		BE9C27B4AFA60DD17BB0835B /* NotepadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotepadApp.swift; sourceTree = "<group>"; };
 		C11A20FC0EFA992B859DFA78 /* DateStamp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateStamp.swift; sourceTree = "<group>"; };
 		C7D30F0B87125EB535CA5B78 /* LineIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineIndex.swift; sourceTree = "<group>"; };
 		CC8A1A9AD63B5578F902C5B8 /* HelpWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpWindow.swift; sourceTree = "<group>"; };
 		D0C0B1BDC5345EBAEC381CBC /* SearchEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchEngineTests.swift; sourceTree = "<group>"; };
 		D512612152C4E7BDD5012C65 /* NotepadCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = NotepadCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		D7552556D21400690CD5DA89 /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
 		D9FC2101D3F2032F36864722 /* MainWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowView.swift; sourceTree = "<group>"; };
 		DF121D13A74106E88DFCEE6D /* EncodingDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EncodingDetector.swift; sourceTree = "<group>"; };
 		DFC268B037874076F7E8E2EA /* ChordMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordMonitor.swift; sourceTree = "<group>"; };
@@ -194,6 +205,7 @@
 		E8BF7567ED19E6E503A4AD62 /* SessionSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSnapshot.swift; sourceTree = "<group>"; };
 		EB07D8754DD0D4BFDB50CAB4 /* DirectionStyler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionStyler.swift; sourceTree = "<group>"; };
 		EE365256C23199471413C908 /* ModifierKeysTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifierKeysTests.swift; sourceTree = "<group>"; };
+		EEB111F6C39A9646206BA4BC /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
 		F9BCEB7DA1CBCC5542A2B039 /* TextCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextCodec.swift; sourceTree = "<group>"; };
 		FC1C7E92E6EC55FFBEDA49C7 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		FE4E0972E2F602CAAE076DFB /* EditorTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorTextView.swift; sourceTree = "<group>"; };
@@ -307,6 +319,7 @@
 		853E19057964241254EFC2FC /* NotepadUITests */ = {
 			isa = PBXGroup;
 			children = (
+				B90DA7A5F158F25555F77B40 /* LaunchUITests.swift */,
 			);
 			path = NotepadUITests;
 			sourceTree = "<group>";
@@ -359,6 +372,11 @@
 		B3F9EE6101FFC21C776CCD00 /* NotepadTests */ = {
 			isa = PBXGroup;
 			children = (
+				7A56D888DCA051AA6214B1C1 /* ChordMonitorTests.swift */,
+				6B58160A7CD9A0EF095DB23F /* DirectionEditorTests.swift */,
+				5A0EFB0ECEDBB886DFFF325E /* EditorFeatureTests.swift */,
+				D7552556D21400690CD5DA89 /* PerformanceTests.swift */,
+				EEB111F6C39A9646206BA4BC /* TestSupport.swift */,
 			);
 			path = NotepadTests;
 			sourceTree = "<group>";
@@ -615,6 +633,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				28D28B2C83660CDCA8D47EED /* ChordMonitorTests.swift in Sources */,
+				130CB726F1820B6C80525215 /* DirectionEditorTests.swift in Sources */,
+				51E9C7A63D54D4AAD49D5345 /* EditorFeatureTests.swift in Sources */,
+				90CA543FCD1A3FB1F4CEE8AB /* PerformanceTests.swift in Sources */,
+				88BED149E244842E63D8757A /* TestSupport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -647,6 +670,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0E60B44C8378FC62FA7BE509 /* LaunchUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -861,6 +885,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.shlomi1993.NotepadCore;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
@@ -1021,6 +1046,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.shlomi1993.NotepadCore;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
