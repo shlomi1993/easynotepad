@@ -32,6 +32,9 @@ targets:
         DEFINES_MODULE: YES
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
+        # The core's byte and character loops (encoding detection, line
+        # index) must be fast even in Debug builds of the app.
+        SWIFT_OPTIMIZATION_LEVEL: -O
 
   NotepadCoreTests:
     type: bundle.unit-test

@@ -52,7 +52,9 @@ public struct SearchEngine {
         guard !pattern.isEmpty else { throw SearchError.emptyPattern }
         self.pattern = pattern
         self.options = options
-        if options.useRegex || options.wholeWord {
+        // Case-insensitive NSString search is about 5x slower than ICU regex
+        // on large documents, so only exact-case literal searches use it.
+        if options.useRegex || options.wholeWord || !options.matchCase {
             var source = options.useRegex ? pattern : NSRegularExpression.escapedPattern(for: pattern)
             if options.wholeWord {
                 // Word characters are letters, marks, digits, and underscore in
