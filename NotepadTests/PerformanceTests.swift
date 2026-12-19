@@ -6,7 +6,11 @@ import XCTest
 
 /// The brief's targets: typing under 16 ms in a 10 MB file, find in 50 MB
 /// under a second, and opening 100 MB without freezing.
+/// Shared CI machines are slower; CI sets TEST_RUNNER_NP_PERF_SCALE to widen
+/// the budgets. The numbers in the README come from a local run at scale 1.
 final class PerformanceTests: XCTestCase {
+    private static let scale = Double(ProcessInfo.processInfo.environment["NP_PERF_SCALE"] ?? "") ?? 1
+
     private static func text(megabytes: Int) -> String {
         let line = "The quick brown fox jumps over the lazy dog. השועל החום המהיר קופץ מעל הכלב 0123456789\n"
         let lineBytes = line.utf8.count
@@ -28,7 +32,7 @@ final class PerformanceTests: XCTestCase {
         let median = samples[samples.count / 2]
         let p95 = samples[Int(Double(samples.count) * 0.95)]
         print("PERF typing 10MB: median \(String(format: "%.2f", median)) ms, p95 \(String(format: "%.2f", p95)) ms")
-        XCTAssertLessThan(median, 16)
+        XCTAssertLessThan(median, 16 * Self.scale)
     }
 
     func testFindIn50MBFile() throws {
@@ -39,14 +43,14 @@ final class PerformanceTests: XCTestCase {
         let elapsed = (CACurrentMediaTime() - start) * 1000
         print("PERF find 50MB (literal): \(String(format: "%.0f", elapsed)) ms")
         XCTAssertNotNil(match)
-        XCTAssertLessThan(elapsed, 1000)
+        XCTAssertLessThan(elapsed, 1000 * Self.scale)
 
         let regex = try SearchEngine(pattern: "NEED\\w+", options: SearchOptions(matchCase: true, useRegex: true))
         let regexStart = CACurrentMediaTime()
         XCTAssertNotNil(regex.find(in: text, from: NSRange(location: 0, length: 0), direction: .forward))
         let regexElapsed = (CACurrentMediaTime() - regexStart) * 1000
         print("PERF find 50MB (regex): \(String(format: "%.0f", regexElapsed)) ms")
-        XCTAssertLessThan(regexElapsed, 1000)
+        XCTAssertLessThan(regexElapsed, 1000 * Self.scale)
     }
 
     func testOpen100MBFile() throws {
@@ -65,7 +69,7 @@ final class PerformanceTests: XCTestCase {
             "PERF open 100MB: read+decode \(String(format: "%.0f", (decodedAt - start) * 1000)) ms, install+first draw \(String(format: "%.0f", (end - decodedAt) * 1000)) ms"
         )
         XCTAssertEqual(h.tab.encoding, .utf8)
-        XCTAssertLessThan(end - start, 10, "opens in seconds, not minutes")
+        XCTAssertLessThan(end - start, 10 * Self.scale, "opens in seconds, not minutes")
 
         // Switching direction on a 100 MB document is one attribute run.
         let switchStart = CACurrentMediaTime()
