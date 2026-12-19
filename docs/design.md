@@ -178,6 +178,12 @@ Each path calls `TabModel.setDirection(_:)`. That method:
 - The caret is redrawn by `updateInsertionPointStateAndRestartTimer`, and the
   view scrolls to keep the selection visible, so the change shows at once.
 - The text view never touches `layoutManager`, so it stays on TextKit 2.
+- Horizontal caret movement is logical, not visual. TextKit 2's own movement
+  skips caret positions where the direction changes, so `EditorTextView` moves
+  by composed character or word and maps Left/Right to backward/forward by the
+  direction of the caret's paragraph. Backspace and Delete fall back to a
+  logical range when TextKit 2 leaves the text unchanged. Details in
+  [parity.md](parity.md#caret-movement).
 
 ### 3.6 Input source following (opt in)
 
