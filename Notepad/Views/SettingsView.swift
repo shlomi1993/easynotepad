@@ -101,18 +101,18 @@ private struct DirectionSettings: View {
                 ForEach(WritingDirection.allCases, id: \.self) { Text($0.displayName).tag($0) }
             }
             Picker("Apply direction to", selection: $preferences.directionMode) {
-                Text("Whole document (like Windows Notepad)").tag(DirectionMode.document)
+                Text("Whole document").tag(DirectionMode.document)
                 Text("Each paragraph by its first strong character").tag(DirectionMode.autoPerParagraph)
             }
             Section {
                 Toggle("Enable Ctrl+Shift direction chords", isOn: $preferences.chordsEnabled)
                 Picker("Chord keys", selection: $preferences.chordMatching) {
-                    Text("Windows: Ctrl + Left/Right Shift").tag(ChordMatching.windowsCompatible)
+                    Text("Either Ctrl + Left/Right Shift").tag(ChordMatching.windowsCompatible)
                     Text("Same side only: Left Ctrl+Left Shift, Right Ctrl+Right Shift").tag(ChordMatching.sameSideOnly)
                 }
                 .disabled(!preferences.chordsEnabled)
                 Text(
-                    "Press and release Control and Shift together, with no other key. Left Shift sets left to right, Right Shift sets right to left. Built-in MacBook keyboards have no Right Control key, so use the Windows setting there."
+                    "Press and release Control and Shift together, with no other key. Left Shift sets left to right, Right Shift sets right to left. Built-in MacBook keyboards have no Right Control key, so use the “Either Ctrl” setting there."
                 )
                 .font(.caption)
                 .foregroundStyle(.secondary)

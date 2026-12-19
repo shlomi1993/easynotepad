@@ -209,7 +209,7 @@ enum AboutPanel {
     static func show() {
         let credits = NSMutableAttributedString(
             string:
-                "A plain-text editor for macOS with Windows-style writing direction switching.\n\n"
+                "A plain-text editor with Ctrl+Shift writing direction switching.\n\n"
                 + "Independent open-source project. Not affiliated with or endorsed by Microsoft.\n"
                 + "MIT License.",
             attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor])
