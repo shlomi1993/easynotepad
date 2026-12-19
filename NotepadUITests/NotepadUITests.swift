@@ -42,6 +42,20 @@ final class NotepadUITests: XCTestCase {
 
     private var editor: XCUIElement { app.textViews.firstMatch }
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    /// The encoding picker's text. macOS 15 reports it as the label, later
+    /// versions as the title.
+    private var encodingText: String {
+        let picker = element("status-encoding")
+        return [picker.title, picker.label, picker.value as? String ?? ""].first { !$0.isEmpty } ?? ""
+    }
+
+    /// Clicks the centre of `element` with a real mouse event. Controls in the
+    /// title bar area fail XCUITest's accessibility hit test on macOS 15 even
+    /// though mouse clicks reach them, so the test checks the click's effect.
+    private func click(_ element: XCUIElement) {
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
+    }
     private var directionToggle: XCUIElement { app.buttons["status-direction"] }
 
     private func assertDirection(_ name: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -104,9 +118,12 @@ final class NotepadUITests: XCTestCase {
         editor.click()
         menu("Format", "Right to Left")
         assertDirection("Right to Left")
-        app.buttons["new-tab"].click()
+        let tabs = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'tab-'"))
+        XCTAssertEqual(tabs.count, 1)
+        click(app.buttons["new-tab"])
+        XCTAssertEqual(tabs.count, 2, "the + button opens a tab")
         assertDirection("Left to Right")
-        app.buttons["tab-Untitled"].firstMatch.click()
+        click(tabs.element(boundBy: 0))
         assertDirection("Right to Left")
     }
 
@@ -127,7 +144,7 @@ final class NotepadUITests: XCTestCase {
         editor.typeKey("o", modifierFlags: .command)
         let reopened = NSPredicate(format: "value == %@", "abc\nשלום עולם")
         wait(for: [expectation(for: reopened, evaluatedWith: app.textViews.firstMatch)], timeout: 5)
-        XCTAssertEqual(element("status-encoding").title, "Encoding: UTF-8")
+        XCTAssertEqual(encodingText, "Encoding: UTF-8")
     }
 
     private func waitForFile(_ url: URL) throws -> Data {
@@ -145,7 +162,7 @@ final class NotepadUITests: XCTestCase {
         editor.typeText("שלום")
         element("status-encoding").click()
         app.menuItems["Hebrew (Windows-1255)"].firstMatch.click()
-        XCTAssertEqual(element("status-encoding").title, "Encoding: Hebrew (Windows-1255)")
+        XCTAssertEqual(encodingText, "Encoding: Hebrew (Windows-1255)")
         editor.typeKey("s", modifierFlags: .command)
         XCTAssertEqual(try waitForFile(url), Data([0xF9, 0xEC, 0xE5, 0xED]), "\"שלום\" in Windows-1255")
         app.terminate()
@@ -154,7 +171,7 @@ final class NotepadUITests: XCTestCase {
         editor.typeKey("o", modifierFlags: .command)
         let decoded = NSPredicate(format: "value == %@", "שלום")
         wait(for: [expectation(for: decoded, evaluatedWith: app.textViews.firstMatch)], timeout: 5)
-        XCTAssertEqual(element("status-encoding").title, "Encoding: Hebrew (Windows-1255)")
+        XCTAssertEqual(encodingText, "Encoding: Hebrew (Windows-1255)")
     }
 
     /// Synthesizes the physical chord with CGEvent through the HID event tap,
