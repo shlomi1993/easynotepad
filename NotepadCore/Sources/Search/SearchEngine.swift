@@ -153,7 +153,9 @@ public struct SearchEngine {
     public func replacement(forSelection selection: NSRange, in text: NSString, template: String) -> String? {
         guard selection.location != NSNotFound, NSMaxRange(selection) <= text.length else { return nil }
         if let regex {
-            guard let match = regex.firstMatch(in: text as String, options: [.anchored, .withoutAnchoringBounds, .withTransparentBounds], range: selection),
+            guard
+                let match = regex.firstMatch(
+                    in: text as String, options: [.anchored, .withoutAnchoringBounds, .withTransparentBounds], range: selection),
                 match.range == selection
             else { return nil }
             return regex.replacementString(for: match, in: text as String, offset: 0, template: expandedTemplate(template))
