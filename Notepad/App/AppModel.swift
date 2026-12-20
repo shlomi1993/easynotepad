@@ -471,7 +471,9 @@ final class AppModel: ObservableObject {
 
     func runPageSetup() {
         guard let window = activeWindow?.window else { return }
-        NSPageLayout().beginSheet(using: NSPrintInfo.shared, on: window, completionHandler: nil)
+        let layout = NSPageLayout()
+        layout.addAccessoryController(PageSetupAccessory(preferences: preferences))
+        layout.beginSheet(using: NSPrintInfo.shared, on: window, completionHandler: nil)
     }
 
     // MARK: Session

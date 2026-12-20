@@ -37,6 +37,10 @@ final class EditorTextView: NSTextView {
         rtl.target = self
         rtl.state = tab.direction == .rightToLeft ? .on : .off
         insert(rtl)
+        let show = NSMenuItem(title: "Show Unicode control characters", action: #selector(toggleControlCharacters(_:)), keyEquivalent: "")
+        show.target = self
+        show.state = showsControlCharacters ? .on : .off
+        insert(show)
         let insertItem = NSMenuItem(title: "Insert Unicode control character", action: nil, keyEquivalent: "")
         insertItem.submenu = Self.controlCharacterMenu(target: self, action: #selector(insertControlCharacter(_:)))
         insert(insertItem)
@@ -64,6 +68,102 @@ final class EditorTextView: NSTextView {
 
     @objc func toggleReadingOrder(_ sender: Any?) {
         tab?.apply(.toggle)
+    }
+
+    @objc func toggleControlCharacters(_ sender: Any?) {
+        Preferences.shared.showControlCharacters.toggle()
+    }
+
+    // MARK: Showing control characters
+    //
+    // The marks are drawn behind the text where each invisible character
+    // sits: a thin line with a small symbol showing what it does. Nothing is
+    // inserted into the layout, so the text looks the same with marks shown.
+
+    var showsControlCharacters = false {
+        didSet { if oldValue != showsControlCharacters { setNeedsDisplay(visibleRect) } }
+    }
+
+    /// Called after edits: marks move with the text.
+    func controlCharactersDidChange() {
+        if showsControlCharacters { setNeedsDisplay(visibleRect) }
+    }
+
+    override func drawBackground(in rect: NSRect) {
+        super.drawBackground(in: rect)
+        if showsControlCharacters { drawControlCharacterMarks(in: rect) }
+    }
+
+    /// Where each control character in the visible text is drawn, in view
+    /// coordinates: a zero-width box at the character's caret position, the
+    /// height of its line. Internal for tests.
+    ///
+    /// Text segment frames are not used: for a zero-width character at a
+    /// direction boundary TextKit 2 reports a box spanning the whole run. The
+    /// line fragment's character position (from Core Text) is exact.
+    func controlCharacterMarks() -> [(frame: NSRect, character: UnicodeControlCharacter)] {
+        guard let layout = textLayoutManager, let content = layout.textContentManager,
+            let viewport = layout.textViewportLayoutController.viewportRange
+        else { return [] }
+        let start = content.documentRange.location
+        let from = content.offset(from: start, to: viewport.location)
+        let to = content.offset(from: start, to: viewport.endLocation)
+        let origin = textContainerOrigin
+        var marks: [(NSRect, UnicodeControlCharacter)] = []
+        let found = UnicodeControlCharacter.occurrences(in: string as NSString, range: NSRange(location: from, length: to - from))
+        for (offset, character) in found {
+            guard let location = content.location(start, offsetBy: offset),
+                let fragment = layout.textLayoutFragment(for: location)
+            else { continue }
+            let index = offset - content.offset(from: start, to: fragment.rangeInElement.location)
+            guard let line = fragment.textLineFragments.first(where: { NSLocationInRange(index, $0.characterRange) }) else { continue }
+            let point = line.locationForCharacter(at: index)
+            let bounds = line.typographicBounds
+            let frame = NSRect(
+                x: fragment.layoutFragmentFrame.minX + bounds.minX + point.x + origin.x,
+                y: fragment.layoutFragmentFrame.minY + bounds.minY + origin.y,
+                width: 0, height: bounds.height)
+            marks.append((frame, character))
+        }
+        return marks
+    }
+
+    private func drawControlCharacterMarks(in rect: NSRect) {
+        let color = NSColor.systemOrange
+        color.setFill()
+        var drawn: [NSPoint] = []
+        for (frame, character) in controlCharacterMarks() where frame.insetBy(dx: -12, dy: 0).intersects(rect) {
+            // Adjacent characters can share a position (RLM before and LRM
+            // after a Hebrew word in an LTR line): spread their marks apart.
+            var x = frame.minX
+            while drawn.contains(where: { abs($0.x - x) < 3 && abs($0.y - frame.minY) < 1 }) { x += 4 }
+            drawn.append(NSPoint(x: x, y: frame.minY))
+            NSBezierPath(rect: NSRect(x: x - 0.75, y: frame.minY, width: 1.5, height: frame.height)).fill()
+            let size = max(4, min(7, frame.height * 0.3))
+            let top = frame.minY
+            let symbol = NSBezierPath()
+            switch character.marker {
+            case .leftToRight:
+                symbol.move(to: NSPoint(x: x, y: top))
+                symbol.line(to: NSPoint(x: x + size, y: top + size / 2))
+                symbol.line(to: NSPoint(x: x, y: top + size))
+            case .rightToLeft:
+                symbol.move(to: NSPoint(x: x, y: top))
+                symbol.line(to: NSPoint(x: x - size, y: top + size / 2))
+                symbol.line(to: NSPoint(x: x, y: top + size))
+            case .pop:
+                symbol.appendRect(NSRect(x: x - size / 2, y: top, width: size, height: size * 0.8))
+            case .firstStrong:
+                symbol.move(to: NSPoint(x: x, y: top))
+                symbol.line(to: NSPoint(x: x + size / 2, y: top + size / 2))
+                symbol.line(to: NSPoint(x: x, y: top + size))
+                symbol.line(to: NSPoint(x: x - size / 2, y: top + size / 2))
+            case .joiner:
+                symbol.appendOval(in: NSRect(x: x - size / 3, y: frame.maxY - size * 0.66, width: size * 0.66, height: size * 0.66))
+            }
+            symbol.close()
+            symbol.fill()
+        }
     }
 
     @objc func insertControlCharacter(_ sender: NSMenuItem) {

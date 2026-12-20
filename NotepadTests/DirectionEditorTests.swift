@@ -417,4 +417,51 @@ final class DirectionEditorTests: XCTestCase {
         let courier = NSFont(name: "CourierNewPSMT", size: 12)!
         XCTAssertEqual(EditorFont.withHebrewFallback(courier), courier)
     }
+
+    // MARK: Showing control characters
+
+    func testControlCharacterMarksSitWhereTheCharactersAre() throws {
+        let h = TabHarness(text: "abc\u{200F}שלום \u{2067}xyz\u{2069} end", direction: .leftToRight)
+        h.preferences.showControlCharacters = true
+        XCTAssertTrue(h.textView.showsControlCharacters)
+        h.layout()
+        let marks = h.textView.controlCharacterMarks()
+        XCTAssertEqual(marks.map(\.character), [.rightToLeftMark, .rightToLeftIsolate, .popDirectionalIsolate])
+        // RLM is a strong right-to-left character, so it opens the Hebrew run
+        // and is drawn at the run's right end, after "שלום" in reading order.
+        let shin = try XCTUnwrap(h.rect(ofCharacterAt: 4)).offsetBy(dx: h.textView.textContainerOrigin.x, dy: 0)
+        XCTAssertEqual(marks[0].frame.minX, shin.maxX, accuracy: 1, "the RLM mark is at the start of the Hebrew run")
+        // The isolate sits after the space, before "xyz"; PDI after "xyz".
+        let x = try XCTUnwrap(h.rect(ofCharacterAt: 10)).offsetBy(dx: h.textView.textContainerOrigin.x, dy: 0)
+        let z = try XCTUnwrap(h.rect(ofCharacterAt: 12)).offsetBy(dx: h.textView.textContainerOrigin.x, dy: 0)
+        XCTAssertLessThanOrEqual(abs(marks[1].frame.minX - x.minX), 1)
+        XCTAssertLessThanOrEqual(abs(marks[2].frame.minX - z.maxX), 1)
+        for mark in marks { XCTAssertGreaterThan(mark.frame.height, 0) }
+        h.preferences.showControlCharacters = false
+        XCTAssertFalse(h.textView.showsControlCharacters)
+    }
+
+    func testControlCharacterMarksAreDrawnOnlyWhenShown() throws {
+        let h = TabHarness(text: "a\u{200E}b\u{200F}c\u{202B}d\u{202C}e\u{2068}f\u{200D}g", direction: .leftToRight)
+        func orangePixels() -> Int {
+            h.layout()
+            let view = h.textView
+            let rect = NSRect(x: 0, y: 0, width: 200, height: 40)
+            guard let bitmap = view.bitmapImageRepForCachingDisplay(in: rect) else { return 0 }
+            view.cacheDisplay(in: rect, to: bitmap)
+            var count = 0
+            for x in 0..<bitmap.pixelsWide {
+                for y in 0..<bitmap.pixelsHigh {
+                    guard let color = bitmap.colorAt(x: x, y: y)?.usingColorSpace(.sRGB) else { continue }
+                    if color.redComponent > 0.8, color.greenComponent > 0.4, color.greenComponent < 0.75, color.blueComponent < 0.3 {
+                        count += 1
+                    }
+                }
+            }
+            return count
+        }
+        XCTAssertEqual(orangePixels(), 0)
+        h.preferences.showControlCharacters = true
+        XCTAssertGreaterThan(orangePixels(), 20)
+    }
 }

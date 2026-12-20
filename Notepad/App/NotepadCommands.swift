@@ -92,6 +92,9 @@ struct NotepadCommands: Commands {
                 .keyboardShortcut("l")
                 .disabled(!hasTab)
             Divider()
+            Button("Convert Unicode Code") { tab?.convertUnicode() }
+                .keyboardShortcut("x", modifiers: [.control, .option])
+                .disabled(!hasTab)
             Button("Time/Date") { tab?.insertDateTime() }
                 .keyboardShortcut(KeyboardShortcut(KeyEquivalent(Character(UnicodeScalar(NSF5FunctionKey)!)), modifiers: []))
                 .disabled(!hasTab)
@@ -141,6 +144,7 @@ struct NotepadCommands: Commands {
             Toggle("Toolbar", isOn: $preferences.showToolbar)
             Toggle("Word Wrap", isOn: $preferences.wordWrap)
                 .keyboardShortcut("z", modifiers: [.option, .command])
+            Toggle("Show Unicode Control Characters", isOn: $preferences.showControlCharacters)
             Divider()
         }
 

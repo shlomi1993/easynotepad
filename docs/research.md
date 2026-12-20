@@ -366,7 +366,7 @@ Status at the 1.0.0 release; [parity.md](parity.md) has the details.
 
 **Could**
 
-- [ ] Show Unicode control characters
+- [x] Show Unicode control characters
 - [ ] Drag a tab out into a new window
-- [ ] Alt+X style hex-to-character conversion
-- [ ] Page setup with header and footer codes
+- [x] Alt+X style hex-to-character conversion (⌃⌥X)
+- [x] Page setup with header and footer codes

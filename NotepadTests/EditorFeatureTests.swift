@@ -244,4 +244,46 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertFalse(provider.hasItemConformingToTypeIdentifier(UTType.text.identifier), "dropping a tab must not insert text")
         XCTAssertFalse(UTType.notepadTab.conforms(to: .text))
     }
+
+    // MARK: Unicode code conversion
+
+    func testConvertUnicodeIsOneUndoableEdit() {
+        let h = TabHarness(text: "x 5d0")
+        h.select(5)
+        XCTAssertTrue(h.tab.convertUnicode())
+        XCTAssertEqual(h.tab.text, "x א")
+        XCTAssertEqual(h.caret, 3)
+        XCTAssertTrue(h.tab.isDirty)
+        h.tab.undoManager.undo()
+        XCTAssertEqual(h.tab.text, "x 5d0")
+        h.select(0)
+        XCTAssertFalse(h.tab.convertUnicode(), "nothing before the caret")
+    }
+
+    // MARK: Printing
+
+    func testPrintHeaderAndFooterUseTheTemplates() {
+        let view = PrintTextView(frame: NSRect(x: 0, y: 0, width: 400, height: 100))
+        view.title = "notes.txt"
+        view.headerTemplate = "&l&f&rPage &p"
+        view.footerTemplate = ""
+        let header = view.line(for: view.headerTemplate, page: 2)
+        XCTAssertEqual(header.string, "notes.txt\t\tPage 2")
+        let style = header.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle
+        XCTAssertEqual(style?.tabStops.map(\.alignment), [.center, .right])
+        XCTAssertEqual(view.pageFooter.length, 0, "an empty footer prints nothing")
+        XCTAssertEqual(view.printJobTitle, "notes.txt")
+    }
+
+    func testPageSetupAccessoryStoresTemplates() {
+        let h = TabHarness()
+        let accessory = PageSetupAccessory(preferences: h.preferences)
+        _ = accessory.view
+        XCTAssertEqual(accessory.localizedSummaryItems().first?[.itemDescription], PageTemplate.defaultHeader)
+        let fields = accessory.view.subviews.first?.subviews.compactMap { $0 as? NSTextField }.filter(\.isEditable) ?? []
+        XCTAssertEqual(fields.count, 2)
+        fields[0].stringValue = "&f — &d"
+        accessory.viewWillDisappear()
+        XCTAssertEqual(h.preferences.printHeader, "&f — &d")
+    }
 }

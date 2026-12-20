@@ -150,4 +150,22 @@ final class BidiAnalyzerTests: XCTestCase {
             XCTAssertEqual(item.character.unicodeScalars.count, 1)
         }
     }
+
+    func testControlCharacterOccurrencesAndMarkers() {
+        let text = "a\u{200F}שלום\u{2067}abc\u{2069} \u{200D}x\u{202A}" as NSString
+        let found = UnicodeControlCharacter.occurrences(in: text, range: NSRange(location: 0, length: text.length))
+        XCTAssertEqual(found.map(\.offset), [1, 6, 10, 12, 14])
+        XCTAssertEqual(
+            found.map(\.character),
+            [.rightToLeftMark, .rightToLeftIsolate, .popDirectionalIsolate, .zeroWidthJoiner, .leftToRightEmbedding])
+        XCTAssertEqual(found.map(\.character.marker), [.rightToLeft, .rightToLeft, .pop, .joiner, .leftToRight])
+        // A sub-range, and a range past the end, are handled.
+        XCTAssertEqual(UnicodeControlCharacter.occurrences(in: text, range: NSRange(location: 2, length: 8)).map(\.offset), [6])
+        XCTAssertEqual(UnicodeControlCharacter.occurrences(in: text, range: NSRange(location: 11, length: 100)).count, 2)
+        XCTAssertTrue(UnicodeControlCharacter.occurrences(in: "plain text", range: NSRange(location: 0, length: 10)).isEmpty)
+        XCTAssertEqual(UnicodeControlCharacter.firstStrongIsolate.marker, .firstStrong)
+        for item in UnicodeControlCharacter.allCases {
+            XCTAssertTrue(UnicodeControlCharacter.characterSet.contains(item.scalar))
+        }
+    }
 }
