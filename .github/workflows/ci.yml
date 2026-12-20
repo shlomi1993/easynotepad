@@ -58,6 +58,7 @@ jobs:
           name: notepad-${{ github.sha }}
           path: |
             dist/*.zip
+            dist/*.dmg
             coverage.txt
           if-no-files-found: ignore
 
