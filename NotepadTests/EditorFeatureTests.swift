@@ -1,5 +1,6 @@
 import AppKit
 import NotepadCore
+import UniformTypeIdentifiers
 import XCTest
 
 @testable import Notepad
@@ -233,5 +234,14 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertEqual(InputSourceSwitcher.direction(forLanguage: "ar-SA"), .rightToLeft)
         XCTAssertEqual(InputSourceSwitcher.direction(forLanguage: "en"), .leftToRight)
         XCTAssertNotNil(InputSourceSwitcher.currentDirection(), "TIS works inside the sandbox without permissions")
+    }
+
+    // MARK: Tab dragging
+
+    func testDraggedTabIsNotText() {
+        let provider = TabBarView.dragItem(for: TabModel())
+        XCTAssertEqual(provider.registeredTypeIdentifiers, [UTType.notepadTab.identifier])
+        XCTAssertFalse(provider.hasItemConformingToTypeIdentifier(UTType.text.identifier), "dropping a tab must not insert text")
+        XCTAssertFalse(UTType.notepadTab.conforms(to: .text))
     }
 }

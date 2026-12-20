@@ -127,6 +127,37 @@ final class NotepadUITests: XCTestCase {
         assertDirection("Right to Left")
     }
 
+    func testDragReordersTabsAndDoesNotInsertText() {
+        launch()
+        editor.click()
+        editor.typeText("first")
+        editor.typeKey("n", modifierFlags: .command)
+        editor.typeText("second")
+        let tabs = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'tab-'"))
+        XCTAssertEqual(tabs.count, 2)
+        let second = tabs.element(boundBy: 1).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let first = tabs.element(boundBy: 0).coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5))
+        let frame = app.windows.firstMatch.frame
+        second.press(forDuration: 0.5, thenDragTo: first)
+        XCTAssertEqual(app.windows.firstMatch.frame, frame, "dragging a tab must not move the window")
+        click(tabs.element(boundBy: 0))
+        XCTAssertEqual(editor.value as? String, "second", "the dragged tab moved to the front")
+        click(tabs.element(boundBy: 1))
+        XCTAssertEqual(editor.value as? String, "first")
+
+        // Empty title bar space still moves the window.
+        let empty = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0))
+            .withOffset(CGVector(dx: 0, dy: 18))
+        empty.press(forDuration: 0.3, thenDragTo: empty.withOffset(CGVector(dx: -60, dy: 30)))
+        XCTAssertEqual(app.windows.firstMatch.frame.origin.x, frame.origin.x - 60, accuracy: 2, "the title bar drags the window")
+
+        // A tab dropped on the editor is not pasted as text.
+        let target = editor.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        tabs.element(boundBy: 0).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.5, thenDragTo: target)
+        click(tabs.element(boundBy: 1))
+        XCTAssertEqual(editor.value as? String, "first")
+    }
+
     func testSaveWritesUTF8AndReopenRestoresText() throws {
         let url = Self.containerTemp.appendingPathComponent("uitest-\(UUID().uuidString).txt")
         defer { try? FileManager.default.removeItem(at: url) }
@@ -225,7 +256,9 @@ final class NotepadUITests: XCTestCase {
             launch(["-np.theme", theme, "-UITestSaveURL", sample.path])
             editor.click()
             editor.typeText(Self.screenshotText.replacingOccurrences(of: "\n", with: "\r"))
-            editor.typeKey("s", modifierFlags: .command)
+            // After a long typeText XCUITest can lose the editor element, so
+            // send the shortcut to the app.
+            app.typeKey("s", modifierFlags: .command)
             XCTAssertTrue(app.descendants(matching: .any)["tab-Writing direction.txt"].waitForExistence(timeout: 5))
             app.typeKey(.upArrow, modifierFlags: .command)
             save(screenshot: "\(theme)-ltr")

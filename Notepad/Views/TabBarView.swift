@@ -9,6 +9,10 @@ struct TabBarView: View {
     @ObservedObject var model: WindowModel
     @ObservedObject var app: AppModel
     @State private var draggingID: UUID?
+    /// Widths of the tabs with the + button, and of the visible strip. The
+    /// space between them is filled with a window drag area.
+    @State private var stripWidth: CGFloat = 0
+    @State private var visibleWidth: CGFloat = 0
 
     /// Room for the window buttons on the left.
     private let leadingInset: CGFloat = 78
@@ -19,35 +23,48 @@ struct TabBarView: View {
             HStack(spacing: 0) {
                 Color.clear.frame(width: leadingInset)
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 2) {
-                        ForEach(model.tabs) { tab in
-                            TabItemView(tab: tab, isSelected: tab.id == model.selectedTab?.id, app: app) {
-                                model.select(tab)
+                    HStack(spacing: 0) {
+                        HStack(spacing: 2) {
+                            ForEach(model.tabs) { tab in
+                                TabItemView(tab: tab, isSelected: tab.id == model.selectedTab?.id, app: app) {
+                                    model.select(tab)
+                                }
+                                .onDrag {
+                                    draggingID = tab.id
+                                    return Self.dragItem(for: tab)
+                                }
+                                .onDrop(of: [.notepadTab], delegate: TabDropDelegate(target: tab.id, model: model, draggingID: $draggingID))
                             }
-                            .onDrag {
-                                draggingID = tab.id
-                                return NSItemProvider(object: tab.id.uuidString as NSString)
+                            Button {
+                                app.newTab()
+                            } label: {
+                                Image(systemName: "plus")
+                                    .font(.system(size: 13, weight: .medium))
+                                    .frame(width: 28, height: 28)
+                                    .contentShape(Rectangle())
                             }
-                            .onDrop(of: [.text], delegate: TabDropDelegate(target: tab.id, model: model, draggingID: $draggingID))
+                            .buttonStyle(ChromeButtonStyle())
+                            .help("New tab (⌘N)")
+                            .accessibilityLabel("New tab")
+                            .accessibilityIdentifier("new-tab")
+                            .padding(.leading, 4)
                         }
-                        Button {
-                            app.newTab()
-                        } label: {
-                            Image(systemName: "plus")
-                                .font(.system(size: 13, weight: .medium))
-                                .frame(width: 28, height: 28)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(ChromeButtonStyle())
-                        .help("New tab (⌘N)")
-                        .accessibilityLabel("New tab")
-                        .accessibilityIdentifier("new-tab")
-                        .padding(.leading, 4)
+                        .padding(.top, 6)
+                        .background(GeometryReader { Color.clear.preference(key: StripWidthKey.self, value: $0.size.width) })
+                        // Empty space after the + button moves the window. The
+                        // views inside a scroll view would otherwise not.
+                        WindowDragArea()
+                            .frame(width: max(0, visibleWidth - stripWidth), height: WindowController.tabBarHeight)
                     }
-                    .padding(.top, 6)
                 }
+                .background(GeometryReader { Color.clear.preference(key: VisibleWidthKey.self, value: $0.size.width) })
+                .onPreferenceChange(StripWidthKey.self) { stripWidth = $0 }
+                .onPreferenceChange(VisibleWidthKey.self) { visibleWidth = $0 }
                 .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 40)
+                // The scroll view takes all the remaining width, whatever its
+                // content, so measuring it cannot feed back into its size.
+                .frame(maxWidth: .infinity, alignment: .leading)
+                WindowDragArea().frame(width: 40, height: WindowController.tabBarHeight)
             }
         }
         .onDrop(of: [.fileURL], isTargeted: nil) { providers in
@@ -56,6 +73,18 @@ struct TabBarView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Tabs")
+    }
+
+    /// A dragged tab carries a private type, so dropping it on the editor or
+    /// in another app does not insert its identifier as text.
+    static func dragItem(for tab: TabModel) -> NSItemProvider {
+        let provider = NSItemProvider()
+        let id = Data(tab.id.uuidString.utf8)
+        provider.registerDataRepresentation(forTypeIdentifier: UTType.notepadTab.identifier, visibility: .ownProcess) { completion in
+            completion(id, nil)
+            return nil
+        }
+        return provider
     }
 
     private func loadFileURLs(from providers: [NSItemProvider], completion: @escaping ([URL]) -> Void) {
@@ -70,6 +99,21 @@ struct TabBarView: View {
         }
         group.notify(queue: .main) { completion(urls) }
     }
+}
+
+private struct StripWidthKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+private struct VisibleWidthKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+extension UTType {
+    /// A tab being dragged in the tab bar (declared in Info.plist).
+    static let notepadTab = UTType(exportedAs: "io.github.shlomi1993.notepad.tab")
 }
 
 private struct TabDropDelegate: DropDelegate {
@@ -201,8 +245,12 @@ struct WindowDragArea: NSViewRepresentable {
             if event.clickCount == 2 {
                 let action = UserDefaults.standard.string(forKey: "AppleActionOnDoubleClick") ?? "Maximize"
                 if action == "Minimize" { window?.performMiniaturize(nil) } else if action != "None" { window?.performZoom(nil) }
-            } else {
-                window?.performDrag(with: event)
+            } else if let window {
+                // Windows are not movable by default (see WindowController),
+                // so a drag on a tab reorders tabs; allow it for this drag.
+                window.isMovable = true
+                window.performDrag(with: event)
+                window.isMovable = false
             }
         }
     }
