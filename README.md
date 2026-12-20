@@ -140,12 +140,13 @@ Mac, the Mac meaning wins: Replace is ⌥⌘F because ⌘H hides the app.
 
 <br>
 
-Version 1.0.0 had a signing bug that made it quit as soon as it started.
-[Download the latest version](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg)
+The first 1.0.0 download, available for a few hours on December 20, 2026,
+had a signing bug that made it quit as soon as it started.
+[Download it again](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg)
 and drag it onto **Applications**, replacing the old copy. Your tabs and
 settings are kept.
 
-If a newer version shows this message, please
+If the new download also shows this message, please
 [open an issue](https://github.com/shlomi1993/notepad-for-macos/issues) and
 attach the newest `Notepad-….ips` file from `~/Library/Logs/DiagnosticReports`.
 
