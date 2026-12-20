@@ -72,6 +72,10 @@ targets:
         NSPrincipalClass: NSApplication
         NSSupportsAutomaticTermination: false
         NSSupportsSuddenTermination: false
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: io.github.shlomi1993.notepad.tab
+            UTTypeDescription: Notepad for macOS tab
+            UTTypeConformsTo: [public.data]
         CFBundleDocumentTypes:
           - CFBundleTypeName: Plain Text Document
             CFBundleTypeRole: Editor

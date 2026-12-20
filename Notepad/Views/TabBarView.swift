@@ -26,9 +26,9 @@ struct TabBarView: View {
                             }
                             .onDrag {
                                 draggingID = tab.id
-                                return NSItemProvider(object: tab.id.uuidString as NSString)
+                                return Self.dragItem(for: tab)
                             }
-                            .onDrop(of: [.text], delegate: TabDropDelegate(target: tab.id, model: model, draggingID: $draggingID))
+                            .onDrop(of: [.notepadTab], delegate: TabDropDelegate(target: tab.id, model: model, draggingID: $draggingID))
                         }
                         Button {
                             app.newTab()
@@ -45,6 +45,12 @@ struct TabBarView: View {
                         .padding(.leading, 4)
                     }
                     .padding(.top, 6)
+                    // The strip is in the title bar, where AppKit turns a
+                    // drag into a window move. Over the tabs a drag must
+                    // reorder them, so the window is not movable while the
+                    // pointer is there. It stays movable elsewhere, which
+                    // empty title bar drags and window tiling need.
+                    .onHover { inside in model.window?.isMovable = !inside }
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 40)
@@ -56,6 +62,18 @@ struct TabBarView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Tabs")
+    }
+
+    /// A dragged tab carries a private type, so dropping it on the editor or
+    /// in another app does not insert its identifier as text.
+    static func dragItem(for tab: TabModel) -> NSItemProvider {
+        let provider = NSItemProvider()
+        let id = Data(tab.id.uuidString.utf8)
+        provider.registerDataRepresentation(forTypeIdentifier: UTType.notepadTab.identifier, visibility: .ownProcess) { completion in
+            completion(id, nil)
+            return nil
+        }
+        return provider
     }
 
     private func loadFileURLs(from providers: [NSItemProvider], completion: @escaping ([URL]) -> Void) {
@@ -70,6 +88,11 @@ struct TabBarView: View {
         }
         group.notify(queue: .main) { completion(urls) }
     }
+}
+
+extension UTType {
+    /// A tab being dragged in the tab bar (declared in Info.plist).
+    static let notepadTab = UTType(exportedAs: "io.github.shlomi1993.notepad.tab")
 }
 
 private struct TabDropDelegate: DropDelegate {

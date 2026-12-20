@@ -424,6 +424,7 @@ extension TabModel: NSTextViewDelegate, NSTextStorageDelegate {
             if !isDirty { isDirty = true }
             owner?.tabDidChange(self)
         }
+        owner?.find.textDidChange(in: self)
         scheduleStatusUpdate()
     }
 

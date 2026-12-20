@@ -1,0 +1,42 @@
+name: Release
+
+# Push a tag such as v1.0.0 to build the app and publish a GitHub Release with
+# the disk image and zip. The tag must match MARKETING_VERSION in project.yml.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches the app version
+        run: |
+          version=$(sed -n 's/^ *MARKETING_VERSION: *"\(.*\)"/\1/p' project.yml)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match MARKETING_VERSION $version"
+            exit 1
+          fi
+
+      - name: Build
+        run: brew install xcodegen && ./scripts/release.sh
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          # Unversioned copies keep the README's "latest" download links stable.
+          cp "dist/Notepad-for-macOS-$version.dmg" dist/Notepad-for-macOS.dmg
+          cp "dist/Notepad-for-macOS-$version.zip" dist/Notepad-for-macOS.zip
+          (cd dist && shasum -a 256 *.dmg *.zip > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/Notepad-for-macOS-$version.dmg" "dist/Notepad-for-macOS-$version.zip" \
+            dist/Notepad-for-macOS.dmg dist/Notepad-for-macOS.zip dist/SHA256SUMS.txt \
+            --title "Notepad for macOS $version" --generate-notes

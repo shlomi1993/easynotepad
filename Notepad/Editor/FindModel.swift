@@ -104,11 +104,21 @@ final class FindModel: ObservableObject {
         scheduleHighlights()
     }
 
+    /// The text of `tab` changed: the highlights and the count are stale.
+    func textDidChange(in tab: TabModel) {
+        guard owner?.isFindVisible == true, tab.id == self.tab?.id else { return }
+        message = ""
+        scheduleHighlights()
+    }
+
     private func scheduleHighlights() {
         highlightWork?.cancel()
         let work = DispatchWorkItem { [weak self] in self?.refreshHighlights() }
         highlightWork = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
+        // Counting matches in a large document takes a moment, so wait for a
+        // pause in typing.
+        let large = (tab?.textStorage.length ?? 0) > 2_000_000
+        DispatchQueue.main.asyncAfter(deadline: .now() + (large ? 0.6 : 0.15), execute: work)
     }
 
     /// Highlights every match in the visible tab, as Notepad does.
@@ -121,10 +131,13 @@ final class FindModel: ObservableObject {
         let text = tab.textStorage.string as NSString
         let ranges = engine.allMatches(in: text, limit: Self.highlightLimit)
         matchCount = ranges.count
-        if message.isEmpty || !isError {
+        // Keep a message an action just set, such as "Replaced 3 occurrences".
+        if message.isEmpty {
             message =
                 ranges.isEmpty
-                ? "No results" : (ranges.count >= Self.highlightLimit ? "\(Self.highlightLimit)+ results" : "\(ranges.count) results")
+                ? "No results"
+                : ranges.count >= Self.highlightLimit
+                    ? "\(Self.highlightLimit)+ results" : ranges.count == 1 ? "1 result" : "\(ranges.count) results"
         }
         guard let layout = tab.textView.textLayoutManager, let content = layout.textContentManager else { return }
         let color = NSColor.findHighlightColor.withAlphaComponent(0.45)

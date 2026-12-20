@@ -16,6 +16,10 @@ permission.
 
 The screenshots are taken by a UI test (`scripts/screenshots.sh`).
 
+**[Download Notepad for macOS](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg)**
+(disk image, macOS 14 or later, Apple silicon and Intel) ·
+[all releases](https://github.com/shlomi1993/notepad-for-macos/releases)
+
 ## Features
 
 **Writing direction**
@@ -117,11 +121,12 @@ If `xcode-select` points to the Command Line Tools, prefix the commands with
 | Release zip and disk image in `dist/` | `scripts/release.sh` |
 | Screenshots | `scripts/screenshots.sh` |
 | App icon | `scripts/make-icon.sh` |
+| Publish a release | Set `MARKETING_VERSION` in `project.yml`, then push a matching tag: `git tag v1.0.0 && git push origin v1.0.0` |
 
 ## Installing
 
-Open `Notepad-for-macOS-<version>.dmg` and drag **Notepad** onto
-**Applications**.
+[Download the disk image](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg),
+open it, and drag **Notepad** onto **Applications**.
 
 The release build is signed ad hoc with the hardened runtime and is not
 notarized. A copy you built yourself opens normally. A downloaded copy is
@@ -135,7 +140,7 @@ Settings → Privacy & Security.
 | `NotepadCore/` | Framework with no UI: the chord state machine, modifier decoding, bidi analysis, encodings, line endings, search, session storage. |
 | `Notepad/` | The app: SwiftUI windows, tab bar, status bar, settings, and the `NSTextView` editor. |
 | `NotepadCoreTests/`, `NotepadTests/`, `NotepadUITests/` | Unit tests, tests hosted in the app, and UI tests. |
-| `docs/` | [research.md](docs/research.md), [design.md](docs/design.md), [parity.md](docs/parity.md). |
+| `docs/` | [research.md](docs/research.md), [design.md](docs/design.md), [parity.md](docs/parity.md), and [prompt.md](docs/prompt.md), the prompt the project was built from. |
 
 ## Tests
 
@@ -184,6 +189,12 @@ fonts or artwork: the toolbar uses SF Symbols, and the app icon is original
 technical names: the Windows-1252 and Windows-1255 encodings, and the
 "Windows (CRLF)" line ending, which is what Notepad calls it. The About panel
 states that the project is not affiliated with Microsoft.
+
+## How this was built
+
+The app, its tests and its documentation were written by Claude (Anthropic's
+AI model) in Claude Code, working from [the original prompt](docs/prompt.md).
+Commits made this way carry a `Co-Authored-By: Claude` line.
 
 ## License
 

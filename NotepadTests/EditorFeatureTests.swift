@@ -1,5 +1,6 @@
 import AppKit
 import NotepadCore
+import UniformTypeIdentifiers
 import XCTest
 
 @testable import Notepad
@@ -157,6 +158,14 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertEqual(h.tab.text, "hi world hi")
         model.find.refreshHighlights()
         XCTAssertEqual(model.find.matchCount, 0)
+        XCTAssertEqual(model.find.message, "Replaced 1 occurrence", "the highlight refresh keeps the action's message")
+
+        // Edits refresh the count.
+        h.tab.replace(NSRange(location: 0, length: 0), with: "שלום ")
+        XCTAssertEqual(model.find.message, "")
+        model.find.refreshHighlights()
+        XCTAssertEqual(model.find.matchCount, 1)
+        XCTAssertEqual(model.find.message, "1 result")
 
         // Replace All is a single undo step.
         let other = WindowModel()
@@ -225,5 +234,14 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertEqual(InputSourceSwitcher.direction(forLanguage: "ar-SA"), .rightToLeft)
         XCTAssertEqual(InputSourceSwitcher.direction(forLanguage: "en"), .leftToRight)
         XCTAssertNotNil(InputSourceSwitcher.currentDirection(), "TIS works inside the sandbox without permissions")
+    }
+
+    // MARK: Tab dragging
+
+    func testDraggedTabIsNotText() {
+        let provider = TabBarView.dragItem(for: TabModel())
+        XCTAssertEqual(provider.registeredTypeIdentifiers, [UTType.notepadTab.identifier])
+        XCTAssertFalse(provider.hasItemConformingToTypeIdentifier(UTType.text.identifier), "dropping a tab must not insert text")
+        XCTAssertFalse(UTType.notepadTab.conforms(to: .text))
     }
 }

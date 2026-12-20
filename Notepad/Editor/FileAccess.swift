@@ -66,14 +66,24 @@ enum FileAccess {
         try? url.bookmarkData(options: [.withSecurityScope], includingResourceValuesForKeys: nil, relativeTo: nil)
     }
 
-    /// Resolves a bookmark and starts accessing it. The caller must stop
-    /// accessing the returned URL when done.
-    static func resolve(bookmark: Data) -> URL? {
+    /// Resolves a bookmark without starting access (tabs start and hold their
+    /// own access in `TabModel.attach`). A stale bookmark, left by a moved or
+    /// renamed file, is replaced by a fresh one in `bookmark`.
+    static func resolve(bookmark: Data) -> (url: URL, bookmark: Data)? {
         var stale = false
         guard
             let url = try? URL(resolvingBookmarkData: bookmark, options: [.withSecurityScope], relativeTo: nil, bookmarkDataIsStale: &stale)
         else { return nil }
-        _ = url.startAccessingSecurityScopedResource()
-        return url
+        guard stale else { return (url, bookmark) }
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        return (url, Self.bookmark(for: url) ?? bookmark)
+    }
+
+    /// True if the file exists. In the sandbox this needs the file's access.
+    static func exists(_ url: URL) -> Bool {
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        return FileManager.default.fileExists(atPath: url.path)
     }
 }

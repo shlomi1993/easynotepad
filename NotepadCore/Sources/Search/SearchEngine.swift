@@ -153,7 +153,9 @@ public struct SearchEngine {
     public func replacement(forSelection selection: NSRange, in text: NSString, template: String) -> String? {
         guard selection.location != NSNotFound, NSMaxRange(selection) <= text.length else { return nil }
         if let regex {
-            guard let match = regex.firstMatch(in: text as String, options: [.anchored, .withoutAnchoringBounds], range: selection),
+            guard
+                let match = regex.firstMatch(
+                    in: text as String, options: [.anchored, .withoutAnchoringBounds, .withTransparentBounds], range: selection),
                 match.range == selection
             else { return nil }
             return regex.replacementString(for: match, in: text as String, offset: 0, template: expandedTemplate(template))
@@ -187,6 +189,11 @@ public struct SearchEngine {
 
     // MARK: Internals
 
+    /// Searching part of the text: `^` and `$` still mean line starts and
+    /// ends, and lookarounds and `\b` see the characters just outside the
+    /// range, so a word cut by the caret is not taken for a whole word.
+    private static let subrangeOptions: NSRegularExpression.MatchingOptions = [.withoutAnchoringBounds, .withTransparentBounds]
+
     private var literalOptions: NSString.CompareOptions {
         options.matchCase ? [.literal] : [.caseInsensitive]
     }
@@ -194,7 +201,7 @@ public struct SearchEngine {
     private func firstMatch(in text: NSString, range: NSRange) -> NSRange? {
         guard range.location <= text.length, range.length >= 0 else { return nil }
         if let regex {
-            return regex.firstMatch(in: text as String, options: [.withoutAnchoringBounds], range: range)?.range
+            return regex.firstMatch(in: text as String, options: Self.subrangeOptions, range: range)?.range
         }
         guard range.length > 0 else { return nil }
         let found = text.range(of: pattern, options: literalOptions, range: range)
@@ -207,7 +214,7 @@ public struct SearchEngine {
         }
         if let regex {
             var last: NSRange?
-            regex.enumerateMatches(in: text as String, options: [.withoutAnchoringBounds], range: range) { match, _, _ in
+            regex.enumerateMatches(in: text as String, options: Self.subrangeOptions, range: range) { match, _, _ in
                 if let match { last = match.range }
             }
             return last
