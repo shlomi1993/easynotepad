@@ -142,6 +142,70 @@ Mac, the Mac meaning wins: Replace is ⌥⌘F because ⌘H hides the app.
    notarized by Apple. Go to System Settings → Privacy & Security and choose
    **Open Anyway**.
 
+## Troubleshooting
+
+<details>
+<summary><b>“Notepad cannot be opened because of a problem”</b></summary>
+
+<br>
+
+Version 1.0.0 had a signing bug that made it quit as soon as it started.
+[Download the latest version](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg)
+and drag it onto **Applications**, replacing the old copy. Your tabs and
+settings are kept.
+
+If a newer version shows this message, please
+[open an issue](https://github.com/shlomi1993/notepad-for-macos/issues) and
+attach the newest `Notepad-….ips` file from `~/Library/Logs/DiagnosticReports`.
+
+</details>
+
+<details>
+<summary><b>“Notepad Not Opened” or “Apple could not verify Notepad”</b></summary>
+
+<br>
+
+This is expected the first time, because the app is not notarized by Apple.
+
+1. Click **Done** (not **Move to Trash**).
+2. Open System Settings → Privacy & Security.
+3. Scroll down to the message about Notepad and click **Open Anyway**.
+
+You only need to do this once.
+
+</details>
+
+<details>
+<summary><b>“Notepad is damaged and can't be opened”</b></summary>
+
+<br>
+
+macOS can say this about a downloaded app that isn't notarized. Move the app
+to **Applications**, then run this in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Notepad.app
+```
+
+</details>
+
+<details>
+<summary><b>The Ctrl + Shift chords do nothing</b></summary>
+
+<br>
+
+- Press both keys and **release** them, with no other key in between. The
+  direction changes when you let go.
+- Check that **Enable Ctrl+Shift direction chords** is on in Settings →
+  Writing Direction.
+- MacBook keyboards have no Right Control key: use Left Ctrl + Right Shift for
+  right to left, and keep **Chord keys** set to **Either Ctrl + Left/Right Shift**.
+- Apps that remap keys, such as Karabiner-Elements, can hide the chord from
+  Notepad. Try with them paused.
+- The menu shortcuts always work: ⌃⌘L, ⌃⌘R and ⌃⌘T.
+
+</details>
+
 ## Known limitations
 
 - **MacBook keyboards have no Right Control key.** Left Ctrl + Right Shift
