@@ -157,6 +157,14 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertEqual(h.tab.text, "hi world hi")
         model.find.refreshHighlights()
         XCTAssertEqual(model.find.matchCount, 0)
+        XCTAssertEqual(model.find.message, "Replaced 1 occurrence", "the highlight refresh keeps the action's message")
+
+        // Edits refresh the count.
+        h.tab.replace(NSRange(location: 0, length: 0), with: "שלום ")
+        XCTAssertEqual(model.find.message, "")
+        model.find.refreshHighlights()
+        XCTAssertEqual(model.find.matchCount, 1)
+        XCTAssertEqual(model.find.message, "1 result")
 
         // Replace All is a single undo step.
         let other = WindowModel()
