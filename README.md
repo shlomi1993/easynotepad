@@ -1,24 +1,42 @@
+<p align="center">
+  <img src="Notepad/Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" alt="Notepad for macOS icon" width="80">
+</p>
+
 <h1 align="center">Notepad for macOS</h1>
 
 <p align="center">
-  A plain-text editor for the Mac, modeled on Windows 11 Notepad,<br>
-  with Windows-style switching of the writing direction.
+  <b>Windows 11 Notepad, rebuilt as a native Mac app.</b><br>
+  Tabs, session restore and Ctrl + Shift writing-direction switching, in Swift, SwiftUI and AppKit.
 </p>
 
 <p align="center">
-  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg"><img alt="Download the .dmg for macOS" src="https://img.shields.io/badge/Download-.dmg_for_macOS-0A84FF?style=for-the-badge&labelColor=1C1C1E&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMSAzaDJ2MTAuMTdsMy41OS0zLjU4TDE4IDExbC02IDYtNi02IDEuNDEtMS40MUwxMSAxMy4xN1Yzek01IDE5aDE0djJINXoiLz48L3N2Zz4=" height="40"></a>
+  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg">
+    <img src="https://img.shields.io/badge/Download_for_macOS-Notepad--for--macOS.dmg-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Download Notepad-for-macOS.dmg" height="48">
+  </a>
 </p>
-<p align="center">
-  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/shlomi1993/notepad-for-macos?style=flat-square&label=release&color=0A84FF"></a>
-  <a href="https://github.com/shlomi1993/notepad-for-macos/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/shlomi1993/notepad-for-macos/total?style=flat-square&color=0A84FF"></a>
-  <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-555?style=flat-square">
-  <img alt="Apple silicon and Intel" src="https://img.shields.io/badge/Apple_silicon_%2B_Intel-universal-555?style=flat-square">
-  <a href="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml/badge.svg"></a>
 
-| | Light | Dark |
-|---|---|---|
-| **Left to right** | ![Mixed English and Hebrew text, left to right, light mode](docs/screenshots/light-ltr.png) | ![Mixed English and Hebrew text, left to right, dark mode](docs/screenshots/dark-ltr.png) |
-| **Right to left** | ![The same text right to left, light mode](docs/screenshots/light-rtl.png) | ![The same text right to left, dark mode](docs/screenshots/dark-rtl.png) |
+<p align="center">
+  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest"><img src="https://img.shields.io/github/v/release/shlomi1993/notepad-for-macos?style=flat-square&label=latest&color=0A84FF" alt="Latest release"></a>
+  <a href="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml"><img src="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/macOS-14%2B-555?style=flat-square" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Apple_silicon_%7C_Intel-universal-555?style=flat-square" alt="Universal: Apple silicon and Intel">
+  <img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 5">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/shlomi1993/notepad-for-macos?style=flat-square&color=555" alt="MIT license"></a>
+  <a href="docs/prompt.md"><img src="https://img.shields.io/badge/built_with-Claude_Code-D97757?style=flat-square" alt="Built with Claude Code"></a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/light-ltr.png" alt="Mixed English and Hebrew text, left to right, light mode"><br><sub>☀️ Light · left to right</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/dark-ltr.png" alt="Mixed English and Hebrew text, left to right, dark mode"><br><sub>🌙 Dark · left to right</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/light-rtl.png" alt="The same text right to left, light mode"><br><sub>☀️ Light · right to left</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/dark-rtl.png" alt="The same text right to left, dark mode"><br><sub>🌙 Dark · right to left</sub></td>
+  </tr>
+</table>
+
+<p align="center"><sub>The screenshots are taken by a UI test.</sub></p>
 
 ## Switch direction the Windows way
 
