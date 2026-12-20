@@ -112,8 +112,10 @@ private struct DirectionSettings: View {
                     Text("Same side only: Left Ctrl+Left Shift, Right Ctrl+Right Shift").tag(ChordMatching.sameSideOnly)
                 }
                 .disabled(!preferences.chordsEnabled)
+                Toggle("Right Option works as Right Control", isOn: $preferences.rightOptionAsControl)
+                    .disabled(!preferences.chordsEnabled)
                 Text(
-                    "Press and release Control and Shift together, with no other key. Left Shift sets left to right, Right Shift sets right to left. Built-in MacBook keyboards have no Right Control key, so use the “Either Ctrl” setting there."
+                    "Press and release Control and Shift together, with no other key. Left Shift sets left to right, Right Shift sets right to left. Mac keyboards, including every MacBook, have Right Option where PC keyboards have Right Control, so Right Option + Right Shift works too."
                 )
                 .font(.caption)
                 .foregroundStyle(.secondary)

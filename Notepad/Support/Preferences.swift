@@ -87,6 +87,9 @@ final class Preferences: ObservableObject {
     @Published var directionMode: DirectionMode { didSet { set(directionMode.rawValue, "directionMode") } }
     @Published var chordsEnabled: Bool { didSet { set(chordsEnabled, "chordsEnabled") } }
     @Published var chordMatching: ChordMatching { didSet { set(chordMatching.rawValue, "chordMatching") } }
+    /// Right Option counts as Right Control in the chords (Mac keyboards have
+    /// Right Option where PC keyboards have Right Control).
+    @Published var rightOptionAsControl: Bool { didSet { set(rightOptionAsControl, "rightOptionAsControl") } }
     @Published var switchKeyboardWithDirection: Bool { didSet { set(switchKeyboardWithDirection, "switchKeyboardWithDirection") } }
     @Published var directionFollowsKeyboard: Bool { didSet { set(directionFollowsKeyboard, "directionFollowsKeyboard") } }
     @Published var announceDirectionChanges: Bool { didSet { set(announceDirectionChanges, "announceDirectionChanges") } }
@@ -118,6 +121,7 @@ final class Preferences: ObservableObject {
         directionMode = string("directionMode").flatMap(DirectionMode.init) ?? .document
         chordsEnabled = bool("chordsEnabled", true)
         chordMatching = string("chordMatching").flatMap(ChordMatching.init) ?? .windowsCompatible
+        rightOptionAsControl = bool("rightOptionAsControl", true)
         switchKeyboardWithDirection = bool("switchKeyboardWithDirection", false)
         directionFollowsKeyboard = bool("directionFollowsKeyboard", false)
         announceDirectionChanges = bool("announceDirectionChanges", true)

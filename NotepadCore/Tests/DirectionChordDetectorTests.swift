@@ -361,6 +361,44 @@ final class DirectionChordDetectorTests: XCTestCase {
         XCTAssertEqual(s.detector.state, .spent)
     }
 
+    // MARK: Right Option as Right Control
+
+    func testRightOptionRightShiftSetsRTL() {
+        // A MacBook has Right Option where a PC keyboard has Right Control.
+        var s = Script()
+        s.tap(.rightOption, .rightShift)
+        XCTAssertEqual(s.fired, [.rightToLeft])
+        var same = Script(.sameSideOnly)
+        same.tap(.rightOption, .rightShift)
+        XCTAssertEqual(same.fired, [.rightToLeft])
+        XCTAssertEqual(s.detector.chordDirection(for: [.rightOption, .leftShift]), .leftToRight)
+    }
+
+    func testRightOptionChordCanBeTurnedOff() {
+        var s = Script()
+        s.detector.configuration.rightOptionIsControl = false
+        s.tap(.rightOption, .rightShift)
+        XCTAssertEqual(s.fired, [])
+    }
+
+    func testTypingWithRightOptionAndShiftDoesNotFire() {
+        // ⌥⇧K and the like still type their characters.
+        var s = Script()
+        s.hold(.rightOption)
+        s.hold([.rightOption, .rightShift])
+        s.key()
+        s.hold(.rightOption)
+        s.hold([])
+        XCTAssertEqual(s.fired, [])
+    }
+
+    func testRightOptionWithRightControlStaysAnExtraKey() {
+        var s = Script()
+        s.tap([.rightControl, .rightOption], .rightShift)
+        XCTAssertEqual(s.fired, [])
+        XCTAssertNil(s.detector.chordDirection(for: [.leftControl, .rightOption, .rightShift]))
+    }
+
     func testConfigurationCanChangeAtRuntime() {
         var s = Script(.windowsCompatible)
         s.detector.configuration.matching = .sameSideOnly

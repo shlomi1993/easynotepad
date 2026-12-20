@@ -47,6 +47,10 @@ Press and release:
 | **Ctrl + Left Shift** | Left to right |
 | **Ctrl + Right Shift** | Right to left |
 
+Mac keyboards have **Right Option** where PC keyboards have Right Ctrl, so
+**Right Option + Right Shift** sets right to left too: your right hand works as
+it does on Windows.
+
 You can also use the Format menu (⌃⌘L, ⌃⌘R, ⌃⌘T), the toolbar buttons, or the
 `LTR →` / `← RTL` toggle in the status bar. The app never asks for a permission,
 and the chords can be turned off in Settings.
@@ -208,8 +212,10 @@ xattr -dr com.apple.quarantine /Applications/Notepad.app
   direction changes when you let go.
 - Check that **Enable Ctrl+Shift direction chords** is on in Settings →
   Writing Direction.
-- MacBook keyboards have no Right Control key: use Left Ctrl + Right Shift for
-  right to left, and keep **Chord keys** set to **Either Ctrl + Left/Right Shift**.
+- Mac keyboards have no Right Control key. Use **Right Option + Right Shift**
+  (the same hand position as Right Ctrl + Right Shift on a PC keyboard), or
+  Left Ctrl + Right Shift. Check that **Right Option works as Right Control**
+  is on in Settings → Writing Direction.
 - Apps that remap keys, such as Karabiner-Elements, can hide the chord from
   Notepad. Try with them paused.
 - The menu shortcuts always work: ⌃⌘L, ⌃⌘R and ⌃⌘T.
@@ -218,8 +224,6 @@ xattr -dr com.apple.quarantine /Applications/Notepad.app
 
 ## Known limitations
 
-- **MacBook keyboards have no Right Control key.** Left Ctrl + Right Shift
-  still sets right to left, unless you choose *Same side only*.
 - **The arrow keys follow the text order**, not the screen, where directions
   mix. See [parity.md](docs/parity.md#caret-movement).
 - **The default font draws Hebrew in Courier New**, because SF Mono has no

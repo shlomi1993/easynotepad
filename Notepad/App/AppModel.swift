@@ -67,6 +67,7 @@ final class AppModel: ObservableObject {
         preferences.$theme.dropFirst().sink { [weak self] _ in DispatchQueue.main.async { self?.applyTheme() } }.store(in: &cancellables)
         preferences.$chordsEnabled.sink { [weak self] in self?.chordMonitor.isEnabled = $0 }.store(in: &cancellables)
         preferences.$chordMatching.sink { [weak self] in self?.chordMonitor.matching = $0 }.store(in: &cancellables)
+        preferences.$rightOptionAsControl.sink { [weak self] in self?.chordMonitor.rightOptionIsControl = $0 }.store(in: &cancellables)
         preferences.$directionFollowsKeyboard.sink { [weak self] enabled in
             guard let self else { return }
             if enabled { self.inputSources.startObserving() } else { self.inputSources.stopObserving() }

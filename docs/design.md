@@ -111,11 +111,12 @@ Rules:
    mode:
    - `windowsCompatible` (the default): the **Shift** side decides. Left Shift
      gives LTR and Right Shift gives RTL, with either Control. This is the
-     documented Windows rule and the only one that works on a MacBook keyboard,
-     which has no Right Control.
+     documented Windows rule.
    - `sameSideOnly`: Left Ctrl+Left Shift gives LTR, Right Ctrl+Right Shift gives
      RTL, and wrong-side pairs never arm.
-   Both Controls, or both Shifts, never arm.
+   Both Controls, or both Shifts, never arm. Right Option counts as Right
+   Control (setting, on by default), because Mac keyboards have Right Option
+   where PC keyboards have Right Control.
 2. **Fire** on the first release of the Control or the Shift while armed, if the
    chord was held for at most `maxHold` (1.5 s) and the last fire was at least
    `debounce` (120 ms) earlier.

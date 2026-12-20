@@ -36,11 +36,19 @@ public struct DirectionChordDetector: Sendable {
         public var maxHold: TimeInterval
         /// Minimum time between two fires.
         public var debounce: TimeInterval
+        /// Treat Right Option as Right Control. Mac keyboards, including every
+        /// MacBook, have Right Option where PC keyboards have Right Control, so
+        /// this makes the Windows hand position work.
+        public var rightOptionIsControl: Bool
 
-        public init(matching: ChordMatching = .windowsCompatible, maxHold: TimeInterval = 1.5, debounce: TimeInterval = 0.12) {
+        public init(
+            matching: ChordMatching = .windowsCompatible, maxHold: TimeInterval = 1.5, debounce: TimeInterval = 0.12,
+            rightOptionIsControl: Bool = true
+        ) {
             self.matching = matching
             self.maxHold = maxHold
             self.debounce = debounce
+            self.rightOptionIsControl = rightOptionIsControl
         }
     }
 
@@ -78,13 +86,26 @@ public struct DirectionChordDetector: Sendable {
         case .modifiersChanged(let keys, let time):
             let previous = held
             held = keys
-            return modifiersChanged(from: previous, to: keys, at: time)
+            return modifiersChanged(from: chordKeys(previous), to: chordKeys(keys), at: time)
         }
+    }
+
+    /// The keys as the chord logic sees them: Right Option counts as Right
+    /// Control when that option is on. `held` keeps the physical keys.
+    private func chordKeys(_ keys: ModifierKeys) -> ModifierKeys {
+        // With Right Control also held, Right Option stays an extra key and
+        // cancels the chord.
+        guard configuration.rightOptionIsControl, keys.contains(.rightOption), !keys.contains(.rightControl) else { return keys }
+        var mapped = keys
+        mapped.remove(.rightOption)
+        mapped.insert(.rightControl)
+        return mapped
     }
 
     /// The direction a set of held modifiers would arm, or nil if it is not a
     /// valid chord under the current matching mode.
     public func chordDirection(for keys: ModifierKeys) -> WritingDirection? {
+        let keys = chordKeys(keys)
         guard keys.intersection(.others).isEmpty else { return nil }
         let controls = keys.intersection(.controls)
         let shifts = keys.intersection(.shifts)
