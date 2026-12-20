@@ -99,8 +99,8 @@ mode, RTL needs an external keyboard with a Right Control key.
 | Open, Save, Save As | Ctrl+O, Ctrl+S, Ctrl+Shift+S | ⌘O, ⌘S, ⇧⌘S, with standard panels and an encoding choice | Adapted |
 | Save All | Ctrl+Alt+S | ⌥⌘S | Adapted |
 | Recent files | Yes | File → Open Recent | Adapted |
-| Page setup, Print | Yes | Standard macOS panels, with the file name and page numbers in the header and footer | Adapted |
-| Page setup header and footer codes (`&f`, `&p`) | Yes | No | **Missing** |
+| Page setup, Print | Yes | Standard macOS panels | Adapted |
+| Page setup header and footer codes (`&f`, `&p`, `&d`, `&t`, `&l`, `&c`, `&r`, `&&`) | Yes | Header and Footer fields in Page Setup, with the same codes and defaults | Same |
 | Close tab, Close window | Ctrl+W, Ctrl+Shift+W | ⌘W, ⇧⌘W | Adapted |
 | Prompt to save on close | Yes | Yes | Same |
 | Open from the file manager, drag and drop | Yes | Finder, the Dock icon, and dropping files on the window | Same |
@@ -179,6 +179,10 @@ mode, RTL needs an external keyboard with a Right Control key.
 | Microsoft icons, fonts and names | Not allowed. The app uses SF Symbols and an original icon. |
 
 ## Other gaps
+
+- **Ln/Col with a backward selection** shows the end of the selection, not
+  the end the caret is on. AppKit does not say which end of a selection is the
+  active one.
 
 - **Tab switching** was not timed. Switching swaps in a text view that already
   exists, without reloading or laying out text again.

@@ -20,6 +20,7 @@
 		28D28B2C83660CDCA8D47EED /* ChordMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A56D888DCA051AA6214B1C1 /* ChordMonitorTests.swift */; };
 		2BB96D54EDA88ACEBD9472E2 /* DirectionChordDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464DD6738B20A82AD504E92E /* DirectionChordDetector.swift */; };
 		327CE0A05386011527465C1B /* DirectionStyler.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB07D8754DD0D4BFDB50CAB4 /* DirectionStyler.swift */; };
+		3847A37606C4A25ED3993A8E /* PageTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57541E1351E2C615358CBD45 /* PageTemplate.swift */; };
 		38BD68ED83DF7D9256320425 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 02A14A3839EECAA70765605B /* Carbon.framework */; };
 		395D07B356EE0A068447CDE3 /* DateStamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11A20FC0EFA992B859DFA78 /* DateStamp.swift */; };
 		4A4C1E6FFF97CDF0FFC1785E /* TextCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BCEB7DA1CBCC5542A2B039 /* TextCodec.swift */; };
@@ -63,6 +64,7 @@
 		DD8A8A6FC8DE9A2D5CA040D7 /* NotepadCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 62077948B4CC68988A237CEC /* NotepadCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		E121BD103A82DE92110F2402 /* Zoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76C3FA772074F310257474E1 /* Zoom.swift */; };
 		E3DA063AE981A3051C82288F /* ModifierKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC578071819100A7070FB657 /* ModifierKeys.swift */; };
+		E4F6A7934D6AF0343E157EED /* PageTemplateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4B2025FA257CF30A0BC71A0 /* PageTemplateTests.swift */; };
 		E66A0D82382F288EA5D16FC6 /* SessionSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BF7567ED19E6E503A4AD62 /* SessionSnapshot.swift */; };
 		EABE3C5B76AF5C122B02F8C8 /* EncodingDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF121D13A74106E88DFCEE6D /* EncodingDetector.swift */; };
 		EB2599408FE0BC78FAA0533E /* NotepadCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 62077948B4CC68988A237CEC /* NotepadCore.framework */; };
@@ -170,6 +172,7 @@
 		464DD6738B20A82AD504E92E /* DirectionChordDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionChordDetector.swift; sourceTree = "<group>"; };
 		466210A7C52A44A24929AD63 /* WritingDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritingDirection.swift; sourceTree = "<group>"; };
 		49F6380A6147B2F3280F4DBC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		57541E1351E2C615358CBD45 /* PageTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageTemplate.swift; sourceTree = "<group>"; };
 		575AF2F7E1706B7D2B198DA9 /* LaunchOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchOptions.swift; sourceTree = "<group>"; };
 		5898D9F8705F5D455919CED7 /* Notepad.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Notepad.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A0EFB0ECEDBB886DFFF325E /* EditorFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorFeatureTests.swift; sourceTree = "<group>"; };
@@ -191,6 +194,7 @@
 		971FDF325FF6420B679F51DA /* NotepadUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotepadUITests.swift; sourceTree = "<group>"; };
 		9C89323383E5DD672E34D402 /* UnicodeControlCharacter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnicodeControlCharacter.swift; sourceTree = "<group>"; };
 		9C8B8C9E2F84E94F7906CC02 /* TabModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabModel.swift; sourceTree = "<group>"; };
+		A4B2025FA257CF30A0BC71A0 /* PageTemplateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageTemplateTests.swift; sourceTree = "<group>"; };
 		AC578071819100A7070FB657 /* ModifierKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifierKeys.swift; sourceTree = "<group>"; };
 		B7CF948A3C558F2A66642257 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
 		BE9C27B4AFA60DD17BB0835B /* NotepadApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotepadApp.swift; sourceTree = "<group>"; };
@@ -253,6 +257,7 @@
 				439EC7DD2C71FB978DFD04F1 /* EncodingTests.swift */,
 				5E707F6E33885EBC436F7420 /* LineEndingAndIndexTests.swift */,
 				EE365256C23199471413C908 /* ModifierKeysTests.swift */,
+				A4B2025FA257CF30A0BC71A0 /* PageTemplateTests.swift */,
 				D0C0B1BDC5345EBAEC381CBC /* SearchEngineTests.swift */,
 				E49165BBED7F536CB1DE0746 /* SessionAndMiscTests.swift */,
 				5CC6447BE1376FDC7B39D947 /* UnicodeConversionTests.swift */,
@@ -277,6 +282,7 @@
 			isa = PBXGroup;
 			children = (
 				C11A20FC0EFA992B859DFA78 /* DateStamp.swift */,
+				57541E1351E2C615358CBD45 /* PageTemplate.swift */,
 				8028A07F93534B014F1D44E6 /* ShortcutSpec.swift */,
 				D42DF94F03A9D4DFE9B9A1E8 /* UnicodeConversion.swift */,
 				76C3FA772074F310257474E1 /* Zoom.swift */,
@@ -658,6 +664,7 @@
 				853D322378533D282B08EB05 /* LineEnding.swift in Sources */,
 				0CDF3827F51C6A3BD6A2D888 /* LineIndex.swift in Sources */,
 				E3DA063AE981A3051C82288F /* ModifierKeys.swift in Sources */,
+				3847A37606C4A25ED3993A8E /* PageTemplate.swift in Sources */,
 				60C80BCDB41EC15B2FA846E4 /* RecentFiles.swift in Sources */,
 				77F7EF9B1BDC954F31E9EF86 /* SearchEngine.swift in Sources */,
 				E66A0D82382F288EA5D16FC6 /* SessionSnapshot.swift in Sources */,
@@ -690,6 +697,7 @@
 				EC142EFFC2CBB4D0D9FDB44E /* EncodingTests.swift in Sources */,
 				140DB537DCB86C547306D6E8 /* LineEndingAndIndexTests.swift in Sources */,
 				91AC6DE943303732ECC09E3D /* ModifierKeysTests.swift in Sources */,
+				E4F6A7934D6AF0343E157EED /* PageTemplateTests.swift in Sources */,
 				4FBA9BC9517B8918AE124DAA /* SearchEngineTests.swift in Sources */,
 				876BC1D54274ACB28692200E /* SessionAndMiscTests.swift in Sources */,
 				A14BBC1BCEABFCE32976901A /* UnicodeConversionTests.swift in Sources */,

@@ -53,8 +53,10 @@ The screenshots are taken by a UI test (`scripts/screenshots.sh`).
   `+`.
 - Session restore of every tab, unsaved text included, after quitting or a
   crash.
-- New, Open, Open Recent, Save, Save As, Save All, Page Setup, Print, and
-  opening files from Finder, the Dock, or by dropping them on the window.
+- New, Open, Open Recent, Save, Save As, Save All, Print, and opening files
+  from Finder, the Dock, or by dropping them on the window.
+- Page Setup with a header and footer, using the same codes as Notepad
+  (`&f` file name, `&p` page, `&d` date, `&t` time, `&l` `&c` `&r` alignment).
 - Find and replace with match case, whole word, wrap around and regular
   expressions; Go to line; Time/Date (F5) and `.LOG` files.
 - Zoom (⌘+, ⌘−, ⌘0, ⌘-scroll, pinch), word wrap, and an optional status bar
@@ -177,8 +179,7 @@ Settings → Privacy & Security.
 - **Hebrew in the default font.** SF Mono has no Hebrew letters, and no
   installed monospaced font has both Latin and Hebrew in one design. Hebrew is
   drawn in Courier New so columns stay aligned. Choose any font with ⌘T.
-- Not built: dragging a tab out into a new window, and Page Setup header and
-  footer codes.
+- Not built: dragging a tab out into a new window.
 
 ## Name
 

@@ -69,6 +69,9 @@ final class Preferences: ObservableObject {
 
     @Published var theme: AppTheme { didSet { set(theme.rawValue, "theme") } }
     @Published var fontName: String? { didSet { set(fontName, "fontName") } }
+    /// Page Setup header and footer, with Notepad's codes (see PageTemplate).
+    @Published var printHeader: String { didSet { set(printHeader, "printHeader") } }
+    @Published var printFooter: String { didSet { set(printFooter, "printFooter") } }
     @Published var fontSize: Double { didSet { set(fontSize, "fontSize") } }
     @Published var wordWrap: Bool { didSet { set(wordWrap, "wordWrap") } }
     @Published var showStatusBar: Bool { didSet { set(showStatusBar, "showStatusBar") } }
@@ -98,6 +101,8 @@ final class Preferences: ObservableObject {
         }
         theme = string("theme").flatMap(AppTheme.init) ?? .system
         fontName = string("fontName")
+        printHeader = string("printHeader") ?? PageTemplate.defaultHeader
+        printFooter = string("printFooter") ?? PageTemplate.defaultFooter
         fontSize = defaults.object(forKey: "np.fontSize") == nil ? 13 : max(6, defaults.double(forKey: "np.fontSize"))
         wordWrap = bool("wordWrap", true)
         showStatusBar = bool("showStatusBar", true)
