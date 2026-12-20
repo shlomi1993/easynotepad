@@ -43,12 +43,18 @@ Run `xcodegen` again after adding or removing source files.
    git push origin v1.0.1
    ```
 
-The release workflow builds a universal app (Apple silicon and Intel) and
-publishes a GitHub Release with the disk image, the zip and their SHA-256
+The release workflow builds a universal app (Apple silicon and Intel),
+launches it once to make sure it starts, and publishes a GitHub Release with the disk image, the zip and their SHA-256
 checksums. It stops if the tag and `MARKETING_VERSION` differ.
 
 The build is signed ad hoc with the hardened runtime. It is not notarized,
-because that needs an Apple Developer account.
+because that needs an Apple Developer account. An ad hoc signature has no Team
+ID, so the app has the `com.apple.security.cs.disable-library-validation`
+entitlement: without it, the hardened runtime refuses to load the embedded
+NotepadCore framework and the app quits at launch. Debug builds never show
+this, because Xcode adds `get-task-allow`, which turns library validation off.
+That is why `scripts/release.sh` launches the Release build before packaging
+it.
 
 ## Project layout
 

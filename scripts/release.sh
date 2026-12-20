@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds a Release copy of the app, signed ad hoc with the hardened runtime,
-# and packages it into dist/ as a zip and as a disk image (drag the app onto
+# checks that it launches, and packages it into dist/ as a zip and as a disk image (drag the app onto
 # the Applications link to install). The app is not notarized: if macOS blocks
 # the first launch, open System Settings → Privacy & Security → Open Anyway.
 set -euo pipefail
@@ -18,6 +18,22 @@ VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Co
 
 codesign --verify --deep --strict "$APP"
 codesign -d --entitlements - "$APP" 2>/dev/null | grep -q "com.apple.security.app-sandbox" || { echo "app is not sandboxed" >&2; exit 1; }
+
+# Launch the built app and make sure it keeps running. A signing problem
+# (such as library validation refusing the embedded framework) only shows up
+# at launch, never in the Debug builds the tests use. -UITesting gives it
+# private preferences and session, so the user's own are left alone.
+"$APP/Contents/MacOS/Notepad" -UITesting >/dev/null 2>&1 &
+SMOKE_PID=$!
+sleep 8
+if ! kill -0 "$SMOKE_PID" 2>/dev/null; then
+    wait "$SMOKE_PID" || true
+    echo "the release app quit at launch; see Console or ~/Library/Logs/DiagnosticReports" >&2
+    exit 1
+fi
+kill "$SMOKE_PID"
+wait "$SMOKE_PID" 2>/dev/null || true
+echo "Launch check passed"
 
 mkdir -p dist
 ZIP="dist/Notepad-for-macOS-$VERSION.zip"

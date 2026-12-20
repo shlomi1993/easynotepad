@@ -17,8 +17,8 @@ settings:
     SWIFT_STRICT_CONCURRENCY: minimal
     CLANG_ENABLE_OBJC_WEAK: YES
     DEAD_CODE_STRIPPING: YES
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0.1"
+    CURRENT_PROJECT_VERSION: "2"
 targets:
   NotepadCore:
     type: framework
@@ -99,6 +99,11 @@ targets:
         com.apple.security.files.user-selected.read-write: true
         com.apple.security.files.bookmarks.app-scope: true
         com.apple.security.print: true
+        # The release is signed ad hoc, so it has no Team ID. With the hardened
+        # runtime, library validation then refuses to load the embedded
+        # NotepadCore framework and the app quits at launch. Debug builds hide
+        # this because get-task-allow turns library validation off.
+        com.apple.security.cs.disable-library-validation: true
     settings:
       base:
         PRODUCT_NAME: Notepad
