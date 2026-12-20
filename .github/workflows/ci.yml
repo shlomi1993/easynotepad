@@ -15,7 +15,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Generate the Xcode project
         run: brew install xcodegen && xcodegen -q
@@ -52,12 +52,13 @@ jobs:
       - name: Release build
         run: ./scripts/release.sh
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: notepad-${{ github.sha }}
           path: |
             dist/*.zip
+            dist/*.dmg
             coverage.txt
           if-no-files-found: ignore
 
@@ -69,7 +70,7 @@ jobs:
     # flaky; failures are reported without blocking the build.
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: brew install xcodegen && xcodegen -q
       - name: UI tests
         run: |
@@ -87,7 +88,7 @@ jobs:
               text = f.get("failureText", "").replace("\n", " ")
               print(f"::error title={name}::{text}")
           '
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: ui-test-results

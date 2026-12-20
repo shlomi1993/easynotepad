@@ -114,13 +114,19 @@ If `xcode-select` points to the Command Line Tools, prefix the commands with
 | All tests | `xcodebuild -project Notepad.xcodeproj -scheme Notepad -destination 'platform=macOS' test` |
 | Core and app tests only (no UI tests) | add `-only-testing:NotepadCoreTests -only-testing:NotepadTests` |
 | Lint | `xcrun swift-format lint --strict -r Notepad NotepadCore NotepadTests NotepadUITests` |
-| Release zip in `dist/` | `scripts/release.sh` |
+| Release zip and disk image in `dist/` | `scripts/release.sh` |
 | Screenshots | `scripts/screenshots.sh` |
 | App icon | `scripts/make-icon.sh` |
 
+## Installing
+
+Open `Notepad-for-macOS-<version>.dmg` and drag **Notepad** onto
+**Applications**.
+
 The release build is signed ad hoc with the hardened runtime and is not
-notarized. The first time you open it, Control-click the app and choose
-**Open**.
+notarized. A copy you built yourself opens normally. A downloaded copy is
+blocked the first time: open it once, then choose **Open Anyway** in System
+Settings → Privacy & Security.
 
 ## Project layout
 
