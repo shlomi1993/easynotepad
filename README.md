@@ -16,6 +16,10 @@ permission.
 
 The screenshots are taken by a UI test (`scripts/screenshots.sh`).
 
+**[Download Notepad for macOS](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg)**
+(disk image, macOS 14 or later, Apple silicon and Intel) ·
+[all releases](https://github.com/shlomi1993/notepad-for-macos/releases)
+
 ## Features
 
 **Writing direction**
@@ -117,11 +121,12 @@ If `xcode-select` points to the Command Line Tools, prefix the commands with
 | Release zip and disk image in `dist/` | `scripts/release.sh` |
 | Screenshots | `scripts/screenshots.sh` |
 | App icon | `scripts/make-icon.sh` |
+| Publish a release | Set `MARKETING_VERSION` in `project.yml`, then push a matching tag: `git tag v1.0.0 && git push origin v1.0.0` |
 
 ## Installing
 
-Open `Notepad-for-macOS-<version>.dmg` and drag **Notepad** onto
-**Applications**.
+[Download the disk image](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg),
+open it, and drag **Notepad** onto **Applications**.
 
 The release build is signed ad hoc with the hardened runtime and is not
 notarized. A copy you built yourself opens normally. A downloaded copy is
