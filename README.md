@@ -27,12 +27,12 @@
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/light-ltr.png" alt="Mixed English and Hebrew text, left to right, light mode"><br><sub>☀️ Light · left to right</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/dark-ltr.png" alt="Mixed English and Hebrew text, left to right, dark mode"><br><sub>🌙 Dark · left to right</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/light-ltr.png" alt="Mixed English and Hebrew text, left to right, light mode"><br><sub>☀️ Light · LTR</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/dark-ltr.png" alt="Mixed English and Hebrew text, left to right, dark mode"><br><sub>🌙 Dark · LTR</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/screenshots/light-rtl.png" alt="The same text right to left, light mode"><br><sub>☀️ Light · right to left</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/dark-rtl.png" alt="The same text right to left, dark mode"><br><sub>🌙 Dark · right to left</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/light-rtl.png" alt="The same text right to left, light mode"><br><sub>☀️ Light · RTL</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/dark-rtl.png" alt="The same text right to left, dark mode"><br><sub>🌙 Dark · RTL</sub></td>
   </tr>
 </table>
 
