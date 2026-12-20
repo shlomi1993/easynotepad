@@ -183,4 +183,4 @@ mode, RTL needs an external keyboard with a Right Control key.
 - **Tab switching** was not timed. Switching swaps in a text view that already
   exists, without reloading or laying out text again.
 - **Performance** was measured on a Debug build of the app with NotepadCore
-  optimized, on an M2 Pro. See the README for the numbers.
+  optimized, on an M2 Pro. See [development.md](development.md#performance) for the numbers.
