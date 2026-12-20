@@ -77,6 +77,24 @@ final class SearchEngineTests: XCTestCase {
         XCTAssertEqual(e.allMatches(in: text), [r(0, 3), r(22, 3), r(28, 3)])
     }
 
+    /// Word boundaries look past the searched range: the caret's position
+    /// must not turn part of a word into a whole-word match.
+    func testWholeWordAtSearchRangeEdges() {
+        let e = engine("cat", SearchOptions(wholeWord: true))
+        // Find Previous from inside "category" must not stop at its "cat".
+        XCTAssertEqual(e.find(in: "category cat" as NSString, from: r(3, 0), direction: .backward)?.range, r(9, 3))
+        // Find Next from inside "concat" must skip the "cat" that ends it.
+        XCTAssertEqual(e.find(in: "concat cat" as NSString, from: r(3, 0), direction: .forward)?.range, r(7, 3))
+        // A selection inside a longer word is not a match to replace.
+        XCTAssertNil(e.replacement(forSelection: r(0, 3), in: "category", template: "dog"))
+    }
+
+    func testRegexWordBoundaryAtSearchRangeEdges() {
+        let e = engine("\\bcat\\b", SearchOptions(useRegex: true))
+        XCTAssertEqual(e.find(in: "concat cat" as NSString, from: r(3, 0), direction: .forward)?.range, r(7, 3))
+        XCTAssertEqual(e.find(in: "category cat" as NSString, from: r(3, 0), direction: .backward)?.range, r(9, 3))
+    }
+
     func testWholeWordWithPunctuationPattern() {
         let text = "c++ and c++11 and xc++" as NSString
         let e = engine("c++", SearchOptions(wholeWord: true))
