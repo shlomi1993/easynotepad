@@ -92,6 +92,9 @@ struct NotepadCommands: Commands {
                 .keyboardShortcut("l")
                 .disabled(!hasTab)
             Divider()
+            Button("Convert Unicode Code") { tab?.convertUnicode() }
+                .keyboardShortcut("x", modifiers: [.control, .option])
+                .disabled(!hasTab)
             Button("Time/Date") { tab?.insertDateTime() }
                 .keyboardShortcut(KeyboardShortcut(KeyEquivalent(Character(UnicodeScalar(NSF5FunctionKey)!)), modifiers: []))
                 .disabled(!hasTab)

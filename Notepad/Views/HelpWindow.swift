@@ -47,7 +47,8 @@ struct ShortcutsHelpView: View {
                 "Editing",
                 [
                     ("Find", "⌘F"), ("Find next / previous", "⌘G / ⇧⌘G, or F3 / ⇧F3"), ("Replace", "⌥⌘F"),
-                    ("Go to line", "⌘L"), ("Time/Date", "F5"), ("Undo / redo", "⌘Z / ⇧⌘Z"), ("Font", "⌘T"),
+                    ("Go to line", "⌘L"), ("Time/Date", "F5"),
+                    ("Hex code ↔ character (5D0 ↔ א)", "⌃⌥X"), ("Undo / redo", "⌘Z / ⇧⌘Z"), ("Font", "⌘T"),
                 ]
             ),
             (

@@ -124,6 +124,7 @@ mode, RTL needs an external keyboard with a Right Control key.
 | Font | Edit → Font | Format → Font (⌘T), the macOS font panel | Adapted |
 | Search with Bing | Yes | No | Excluded (online service) |
 | Spell check and autocorrect | Yes | Yes, both can be turned off | Same |
+| Hex code to character (Alt+X, from WordPad and Word) | Alt+X | Edit → Convert Unicode Code (⌃⌥X): `5D0` or `U+05D0` before the caret becomes `א`, and a character becomes its code. ⌥X types `≈` on a Mac, so Control is added. | Adapted |
 
 ## View
 
@@ -179,7 +180,6 @@ mode, RTL needs an external keyboard with a Right Control key.
 
 ## Other gaps
 
-- **Alt+X** (hexadecimal code to character) is not built.
 - **Tab switching** was not timed. Switching swaps in a text view that already
   exists, without reloading or laying out text again.
 - **Performance** was measured on a Debug build of the app with NotepadCore

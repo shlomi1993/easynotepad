@@ -353,6 +353,19 @@ final class TabModel: NSObject, ObservableObject, Identifiable {
         textView.setSelectedRange(selectAfter ? inserted : NSRange(location: NSMaxRange(inserted), length: 0))
     }
 
+    /// Converts between a hexadecimal code and its character at the caret,
+    /// like Alt+X in Word ("5d0" ↔ "א"). Returns false if there was nothing
+    /// to convert.
+    @discardableResult
+    func convertUnicode() -> Bool {
+        guard let edit = UnicodeConversion.edit(in: textStorage.string as NSString, selection: textView.selectedRange()) else {
+            NSSound.beep()
+            return false
+        }
+        replace(edit.range, with: edit.replacement)
+        return true
+    }
+
     func insertDateTime() {
         textView.insertText(DateStamp.string(), replacementRange: textView.selectedRange())
     }

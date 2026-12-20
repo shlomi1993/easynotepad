@@ -244,4 +244,19 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertFalse(provider.hasItemConformingToTypeIdentifier(UTType.text.identifier), "dropping a tab must not insert text")
         XCTAssertFalse(UTType.notepadTab.conforms(to: .text))
     }
+
+    // MARK: Unicode code conversion
+
+    func testConvertUnicodeIsOneUndoableEdit() {
+        let h = TabHarness(text: "x 5d0")
+        h.select(5)
+        XCTAssertTrue(h.tab.convertUnicode())
+        XCTAssertEqual(h.tab.text, "x א")
+        XCTAssertEqual(h.caret, 3)
+        XCTAssertTrue(h.tab.isDirty)
+        h.tab.undoManager.undo()
+        XCTAssertEqual(h.tab.text, "x 5d0")
+        h.select(0)
+        XCTAssertFalse(h.tab.convertUnicode(), "nothing before the caret")
+    }
 }

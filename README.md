@@ -91,6 +91,7 @@ Notepad.
 | Find next, previous | ⌘G, ⇧⌘G, or F3, ⇧F3 |
 | Go to line | ⌘L |
 | Time/Date | F5 |
+| Hex code ↔ character (`5D0` ↔ `א`) | ⌃⌥X |
 | Font | ⌘T |
 | Zoom in, out, restore | ⌘+, ⌘−, ⌘0 |
 | Word wrap | ⌥⌘Z |
@@ -176,8 +177,8 @@ Settings → Privacy & Security.
 - **Hebrew in the default font.** SF Mono has no Hebrew letters, and no
   installed monospaced font has both Latin and Hebrew in one design. Hebrew is
   drawn in Courier New so columns stay aligned. Choose any font with ⌘T.
-- Not built: dragging a tab out into a new window, Alt+X, and Page Setup
-  header and footer codes.
+- Not built: dragging a tab out into a new window, and Page Setup header and
+  footer codes.
 
 ## Name
 
