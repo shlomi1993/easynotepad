@@ -158,6 +158,22 @@ final class NotepadUITests: XCTestCase {
         XCTAssertEqual(editor.value as? String, "first")
     }
 
+    /// Window tiling needs a movable window; the tab bar must not break it.
+    func testWindowTilingWorks() {
+        launch()
+        let before = app.windows.firstMatch.frame
+        app.menuBars.menuBarItems["Window"].click()
+        let move = app.menuBars.menuBarItems["Window"].menuItems["Move & Resize"]
+        guard move.exists else {
+            app.typeKey(.escape, modifierFlags: [])
+            return  // macOS 14 has no tiling menu
+        }
+        move.hover()
+        move.menuItems["Left"].click()
+        let moved = NSPredicate { _, _ in self.app.windows.firstMatch.frame != before }
+        wait(for: [expectation(for: moved, evaluatedWith: nil)], timeout: 5)
+    }
+
     func testSaveWritesUTF8AndReopenRestoresText() throws {
         let url = Self.containerTemp.appendingPathComponent("uitest-\(UUID().uuidString).txt")
         defer { try? FileManager.default.removeItem(at: url) }

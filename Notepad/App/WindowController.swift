@@ -23,11 +23,6 @@ final class WindowController: NSWindowController, NSWindowDelegate {
         window.toolbar = toolbar
         window.toolbarStyle = .unifiedCompact
         window.tabbingMode = .disallowed
-        // The tab strip lives in the title bar, and AppKit would move the
-        // window when a drag starts on a tab (the views inside SwiftUI's
-        // scroll view allow it). Window drags come only from empty title bar
-        // space instead, through WindowDragArea.
-        window.isMovable = false
         window.collectionBehavior.insert(.fullScreenPrimary)
         window.minSize = NSSize(width: 420, height: 260)
         window.isReleasedWhenClosed = false
