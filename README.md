@@ -158,7 +158,7 @@ Mac, the Mac meaning wins: Replace is ⌥⌘F because ⌘H hides the app.
 ## Troubleshooting
 
 <details>
-<summary><b>“Notepad cannot be opened because of a problem”</b></summary>
+<summary>“Notepad cannot be opened because of a problem”</summary>
 
 <br>
 
@@ -175,7 +175,7 @@ attach the newest `Notepad-….ips` file from `~/Library/Logs/DiagnosticReports`
 </details>
 
 <details>
-<summary><b>“Notepad Not Opened” or “Apple could not verify Notepad”</b></summary>
+<summary>“Notepad Not Opened” or “Apple could not verify Notepad”</summary>
 
 <br>
 
@@ -190,7 +190,7 @@ You only need to do this once.
 </details>
 
 <details>
-<summary><b>“Notepad is damaged and can't be opened”</b></summary>
+<summary>“Notepad is damaged and can't be opened”</summary>
 
 <br>
 
@@ -204,7 +204,7 @@ xattr -dr com.apple.quarantine /Applications/Notepad.app
 </details>
 
 <details>
-<summary><b>The Ctrl + Shift chords do nothing</b></summary>
+<summary>The Ctrl + Shift chords do nothing</summary>
 
 <br>
 
