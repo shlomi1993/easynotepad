@@ -67,15 +67,20 @@ Home, End and clicks still use the system.
   is not verified end to end by an automated test**. To run it, add the
   `NotepadUITests-Runner` app under *System Settings → Privacy & Security →
   Accessibility*.
-- **By hand:** press Ctrl + Right Shift, then Ctrl + Left Shift, in the app
-  with an external keyboard (see the MacBook note below).
+- **By hand:** on December 20, 2026, the release build on a MacBook logged
+  Ctrl + Left Shift firing LTR. The key in the Right Ctrl position reported
+  itself as Right Option, which led to the Right Option setting below.
 
 ### MacBook keyboards
 
-The built-in keyboard of every MacBook has only a left Control key. In the
-default *Either Ctrl* setting both chords still work: Left Ctrl + Left
-Shift gives LTR and Left Ctrl + Right Shift gives RTL. In *Same side only*
-mode, RTL needs an external keyboard with a Right Control key.
+The built-in keyboard of every MacBook, and Apple's other keyboards, have
+only a left Control key. The key where a PC keyboard has Right Control is
+**Right Option**, so by default Right Option counts as Right Control in the
+chords: Right Option + Right Shift gives RTL with the same hand position as on
+Windows, in both matching modes. Left Ctrl + Right Shift also gives RTL in
+the default *Either Ctrl* mode. The Right Option behavior can be turned off in
+Settings. Typing ⌥⇧ characters is not affected, because a chord only fires
+when no other key was pressed while it was held.
 
 ## Tabs and windows
 

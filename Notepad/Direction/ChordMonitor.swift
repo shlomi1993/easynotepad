@@ -23,6 +23,11 @@ final class ChordMonitor {
         set { detector.configuration.matching = newValue }
     }
 
+    var rightOptionIsControl: Bool {
+        get { detector.configuration.rightOptionIsControl }
+        set { detector.configuration.rightOptionIsControl = newValue }
+    }
+
     init(matching: ChordMatching = .windowsCompatible) {
         detector = DirectionChordDetector(configuration: .init(matching: matching))
     }

@@ -20,6 +20,7 @@ final class ChordMonitorTests: XCTestCase {
         if keys.contains(.leftShift) { raw |= UInt(NX_DEVICELSHIFTKEYMASK) | NSEvent.ModifierFlags.shift.rawValue }
         if keys.contains(.rightShift) { raw |= UInt(NX_DEVICERSHIFTKEYMASK) | NSEvent.ModifierFlags.shift.rawValue }
         if keys.contains(.leftOption) { raw |= UInt(NX_DEVICELALTKEYMASK) | NSEvent.ModifierFlags.option.rawValue }
+        if keys.contains(.rightOption) { raw |= UInt(NX_DEVICERALTKEYMASK) | NSEvent.ModifierFlags.option.rawValue }
         if keys.contains(.leftCommand) { raw |= UInt(NX_DEVICELCMDKEYMASK) | NSEvent.ModifierFlags.command.rawValue }
         return NSEvent.ModifierFlags(rawValue: raw)
     }
@@ -97,6 +98,23 @@ final class ChordMonitorTests: XCTestCase {
                 flagsEvent([], keyCode: ModifierKeyCode.rightShift),
             ])
         XCTAssertEqual(strict, [])
+    }
+
+    func testMacBookRightOptionRightShiftFromNSEvents() {
+        // The key in the Right Control position on a Mac keyboard is Right
+        // Option: this is what a MacBook sends for the Windows hand position.
+        let monitor = ChordMonitor()
+        let events = {
+            [
+                self.flagsEvent(.rightOption, keyCode: ModifierKeyCode.rightOption),
+                self.flagsEvent([.rightOption, .rightShift], keyCode: ModifierKeyCode.rightShift),
+                self.flagsEvent(.rightOption, keyCode: ModifierKeyCode.rightShift),
+                self.flagsEvent([], keyCode: ModifierKeyCode.rightOption),
+            ]
+        }
+        XCTAssertEqual(run(monitor, events()), [.rightToLeft])
+        monitor.rightOptionIsControl = false
+        XCTAssertEqual(run(monitor, events()), [])
     }
 
     func testTypingDuringChordCancelsFromNSEvents() {
