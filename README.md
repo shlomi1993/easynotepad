@@ -15,12 +15,10 @@
   <img alt="Apple silicon and Intel" src="https://img.shields.io/badge/Apple_silicon_%2B_Intel-universal-555?style=flat-square">
   <a href="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml/badge.svg"></a>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-ltr.png">
-    <img alt="Notepad for macOS with mixed English and Hebrew text" src="docs/screenshots/light-ltr.png" width="760">
-  </picture>
-</p>
+| | Light | Dark |
+|---|---|---|
+| **Left to right** | ![Mixed English and Hebrew text, left to right, light mode](docs/screenshots/light-ltr.png) | ![Mixed English and Hebrew text, left to right, dark mode](docs/screenshots/dark-ltr.png) |
+| **Right to left** | ![The same text right to left, light mode](docs/screenshots/light-rtl.png) | ![The same text right to left, dark mode](docs/screenshots/dark-rtl.png) |
 
 ## Switch direction the Windows way
 
@@ -34,13 +32,6 @@ Press and release:
 You can also use the Format menu (⌃⌘L, ⌃⌘R, ⌃⌘T), the toolbar buttons, or the
 `LTR →` / `← RTL` toggle in the status bar. The app never asks for a permission,
 and the chords can be turned off in Settings.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark-rtl.png">
-    <img alt="The same text with the direction set to right to left" src="docs/screenshots/light-rtl.png" width="760">
-  </picture>
-</p>
 
 ## Highlights
 
