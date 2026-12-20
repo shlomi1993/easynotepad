@@ -81,6 +81,29 @@ final class EditorFeatureTests: XCTestCase {
         XCTAssertEqual(h.tab.status.characters, "4 of 8 characters")
     }
 
+    func testLineColumnFollowsTheCaretEndOfASelection() {
+        let h = TabHarness(text: "hello world\nsecond")
+        h.select(8)
+        h.tab.textView.moveBackwardAndModifySelection(nil)
+        h.tab.textView.moveBackwardAndModifySelection(nil)
+        h.tab.updateStatus()
+        XCTAssertEqual(h.tab.textView.selectedRange(), NSRange(location: 6, length: 2))
+        XCTAssertEqual(h.tab.status.caret, LineColumn(line: 1, column: 7), "Shift+Left: the caret is at the start")
+        h.tab.textView.moveForwardAndModifySelection(nil)
+        h.tab.textView.moveForwardAndModifySelection(nil)
+        h.tab.textView.moveForwardAndModifySelection(nil)
+        h.tab.updateStatus()
+        XCTAssertEqual(h.tab.status.caret, LineColumn(line: 1, column: 10), "past the anchor: the caret is at the end")
+        // A mouse drag upward from line 2 back into line 1.
+        h.select(15)
+        h.select(3, 12)
+        h.tab.updateStatus()
+        XCTAssertEqual(h.tab.status.caret, LineColumn(line: 1, column: 4))
+        h.tab.textView.selectAll(nil)
+        h.tab.updateStatus()
+        XCTAssertEqual(h.tab.status.caret, LineColumn(line: 2, column: 7))
+    }
+
     func testLineIndexStaysInSyncWhileTyping() {
         let h = TabHarness(text: "")
         h.type("one\ntwo\n")

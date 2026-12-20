@@ -398,7 +398,7 @@ final class TabModel: NSObject, ObservableObject, Identifiable {
     func updateStatus() {
         let selection = textView.selectedRange()
         let string = textStorage.string as NSString
-        let caret = lineIndex.lineColumn(at: selection.location + selection.length)
+        let caret = lineIndex.lineColumn(at: min(max(textView.caretLocation, selection.location), NSMaxRange(selection)))
         if status.caret != caret { status.caret = caret }
         let total = TextStatistics.characterCount(of: string)
         let selected = selection.length > 0 ? TextStatistics.characterCount(of: string, range: selection) : 0

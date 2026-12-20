@@ -204,6 +204,29 @@ final class EditorTextView: NSTextView {
     /// The fixed end of a keyboard-extended selection.
     private var selectionAnchor: Int?
 
+    /// The end of the selection the caret is on, which Ln/Col reports.
+    /// AppKit does not say which end is active, so it is inferred from how the
+    /// selection changed: the end that moved away from the previous anchor.
+    private(set) var caretLocation = 0
+    private var caretAnchor = 0
+
+    override func setSelectedRanges(_ ranges: [NSValue], affinity: NSSelectionAffinity, stillSelecting: Bool) {
+        if let range = ranges.first?.rangeValue {
+            if range.length == 0 {
+                caretAnchor = range.location
+                caretLocation = range.location
+            } else if range.location == caretAnchor {
+                caretLocation = NSMaxRange(range)
+            } else if NSMaxRange(range) == caretAnchor {
+                caretLocation = range.location
+            } else {
+                caretAnchor = range.location
+                caretLocation = NSMaxRange(range)
+            }
+        }
+        super.setSelectedRanges(ranges, affinity: affinity, stillSelecting: stillSelecting)
+    }
+
     private var caretParagraphIsRightToLeft: Bool {
         guard let storage = textStorage, storage.length > 0 else {
             return baseWritingDirection == .rightToLeft
