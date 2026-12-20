@@ -276,11 +276,12 @@ final class AppModel: ObservableObject {
 
     private func open(url: URL, preferredWindow: NSWindow?, encoding: TextEncoding?) {
         let standardized = url.standardizedFileURL
-        // Already open: select it.
+        // Already open: select it, and reopen it if another encoding was chosen.
         for controller in windows {
             if let tab = controller.model.tabs.first(where: { $0.fileURL?.standardizedFileURL == standardized }) {
                 controller.model.select(tab)
                 controller.showWindow(nil)
+                if let encoding, encoding != tab.encoding { reopen(tab, with: encoding) }
                 return
             }
         }
@@ -322,8 +323,8 @@ final class AppModel: ObservableObject {
 
     func openRecent(_ file: RecentFile) {
         var url = URL(fileURLWithPath: file.path)
-        if let bookmark = file.bookmark, let resolved = FileAccess.resolve(bookmark: bookmark) { url = resolved }
-        guard FileManager.default.fileExists(atPath: url.path) else {
+        if let bookmark = file.bookmark, let resolved = FileAccess.resolve(bookmark: bookmark) { url = resolved.url }
+        guard FileAccess.exists(url) else {
             recentFiles.remove(path: file.path)
             storeRecentFiles()
             showInfo("“\(file.displayName)” can’t be found.", detail: "It was removed from the recent files list.")
@@ -513,6 +514,13 @@ final class AppModel: ObservableObject {
                 try store.write(snapshot, texts: texts)
             } catch {
                 Log.session.error("session write failed: \(error.localizedDescription, privacy: .public)")
+                // The texts were not stored: write them again next time.
+                let ids = Set(texts.keys)
+                DispatchQueue.main.async { [weak self] in
+                    for tab in self?.windows.flatMap(\.model.tabs) ?? [] where ids.contains(tab.id) {
+                        tab.textChangedSinceSessionWrite = true
+                    }
+                }
             }
         }
         if synchronously { sessionQueue.sync(execute: job) } else { sessionQueue.async(execute: job) }
@@ -543,7 +551,11 @@ final class AppModel: ObservableObject {
     private func restoreTab(_ snapshot: TabSnapshot, text: String?) -> TabModel {
         let tab = TabModel(id: snapshot.id, direction: snapshot.direction, encoding: snapshot.encoding)
         var url: URL?
-        if let bookmark = snapshot.fileBookmark { url = FileAccess.resolve(bookmark: bookmark) }
+        var bookmark = snapshot.fileBookmark
+        if let stored = snapshot.fileBookmark, let resolved = FileAccess.resolve(bookmark: stored) {
+            url = resolved.url
+            bookmark = resolved.bookmark
+        }
         if url == nil, let path = snapshot.filePath, FileManager.default.isReadableFile(atPath: path) {
             url = URL(fileURLWithPath: path)
         }
@@ -551,11 +563,11 @@ final class AppModel: ObservableObject {
             // Unsaved work wins over the file on disk, as in Notepad.
             tab.restoreMetadata(from: snapshot)
             tab.setText(text ?? "", dirty: snapshot.isDirty)
-            if let url { tab.attach(url: url, bookmark: snapshot.fileBookmark) }
+            if let url { tab.attach(url: url, bookmark: bookmark) }
         } else if let url,
             let (decoded, modified) = try? FileAccess.read(url, encoding: snapshot.encoding, defaultLineEnding: snapshot.lineEnding)
         {
-            tab.load(decoded, from: url, modificationDate: modified, bookmark: snapshot.fileBookmark)
+            tab.load(decoded, from: url, modificationDate: modified, bookmark: bookmark)
             tab.setZoom(Zoom(percent: snapshot.zoomPercent))
         } else {
             // The file is gone: keep the tab, empty and unsaved.
