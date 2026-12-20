@@ -80,6 +80,7 @@ private struct EditorSettings: View {
                 .foregroundStyle(.secondary)
             Toggle("Word wrap", isOn: $preferences.wordWrap)
             Toggle("Show status bar", isOn: $preferences.showStatusBar)
+            Toggle("Show Unicode control characters", isOn: $preferences.showControlCharacters)
             Toggle("Show toolbar", isOn: $preferences.showToolbar)
         }
         .formStyle(.grouped)

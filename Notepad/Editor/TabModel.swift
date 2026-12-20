@@ -131,6 +131,7 @@ final class TabModel: NSObject, ObservableObject, Identifiable {
             in: &cancellables)
         preferences.$autocorrect.dropFirst().sink { [weak self] in self?.textView.isAutomaticSpellingCorrectionEnabled = $0 }.store(
             in: &cancellables)
+        preferences.$showControlCharacters.sink { [weak self] in self?.textView.showsControlCharacters = $0 }.store(in: &cancellables)
         preferences.$directionMode.dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.applyDirection(announce: false) }
         }.store(in: &cancellables)
@@ -425,6 +426,7 @@ extension TabModel: NSTextViewDelegate, NSTextStorageDelegate {
             owner?.tabDidChange(self)
         }
         owner?.find.textDidChange(in: self)
+        textView.controlCharactersDidChange()
         scheduleStatusUpdate()
     }
 

@@ -27,7 +27,7 @@ built. **Excluded**: left out on purpose.
 | Toolbar buttons | None | LTR and RTL buttons in the toolbar row | Added |
 | Direction per tab, saved in the session | n/a (one direction per window) | Yes, plus a default direction for new documents | Added |
 | Insert Unicode control character | Context menu, 10 characters | Format menu and editor context menu: LRM, RLM, ALM, LRE, RLE, PDF, LRO, RLO, LRI, RLI, FSI, PDI, ZWJ, ZWNJ | Same, plus ALM, ZWJ, ZWNJ |
-| Show Unicode control characters | Context menu toggle | Not built | **Missing** |
+| Show Unicode control characters | Context menu toggle | View menu, editor context menu, and Settings. Each character is marked where it sits with a thin line and a symbol: ▸ left to right (LRM, LRE, LRO, LRI), ◂ right to left (RLM, ALM, RLE, RLO, RLI), ■ pop (PDF, PDI), ◆ FSI, ● ZWJ and ZWNJ. The marks are drawn behind the text and take no space, so the layout does not change. | Adapted |
 | Keyboard layout follows direction (and the reverse) | No | Opt-in, off by default, public TIS APIs | Added |
 | VoiceOver announcement of direction changes | Not documented | Yes, can be turned off | Added |
 
@@ -180,9 +180,6 @@ mode, RTL needs an external keyboard with a Right Control key.
 ## Other gaps
 
 - **Alt+X** (hexadecimal code to character) is not built.
-- **Show Unicode control characters** is not built. TextKit 2 has no
-  invisible-character drawing, so this would need a custom text layout
-  fragment.
 - **Tab switching** was not timed. Switching swaps in a text view that already
   exists, without reloading or laying out text again.
 - **Performance** was measured on a Debug build of the app with NotepadCore

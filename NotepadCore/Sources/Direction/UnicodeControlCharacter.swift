@@ -84,4 +84,49 @@ public enum UnicodeControlCharacter: String, CaseIterable, Sendable, Identifiabl
         guard let match = Self.allCases.first(where: { $0.scalar == scalar }) else { return nil }
         self = match
     }
+
+    // MARK: Showing control characters
+
+    /// How "Show Unicode control characters" marks a character.
+    public enum Marker: Sendable {
+        /// Starts or marks left-to-right text: LRM, LRE, LRO, LRI.
+        case leftToRight
+        /// Starts or marks right-to-left text: RLM, ALM, RLE, RLO, RLI.
+        case rightToLeft
+        /// Ends an embedding, override, or isolate: PDF, PDI.
+        case pop
+        /// Takes its direction from the text: FSI.
+        case firstStrong
+        /// Joins or separates letters: ZWJ, ZWNJ.
+        case joiner
+    }
+
+    public var marker: Marker {
+        switch self {
+        case .leftToRightMark, .leftToRightEmbedding, .leftToRightOverride, .leftToRightIsolate: return .leftToRight
+        case .rightToLeftMark, .arabicLetterMark, .rightToLeftEmbedding, .rightToLeftOverride, .rightToLeftIsolate: return .rightToLeft
+        case .popDirectionalFormatting, .popDirectionalIsolate: return .pop
+        case .firstStrongIsolate: return .firstStrong
+        case .zeroWidthJoiner, .zeroWidthNonJoiner: return .joiner
+        }
+    }
+
+    /// Every control character, for fast scanning.
+    public static let characterSet = CharacterSet(charactersIn: allCases.map(\.rawValue).joined())
+
+    /// The control characters in `range` of `text`, with their UTF-16 offsets.
+    public static func occurrences(in text: NSString, range: NSRange) -> [(offset: Int, character: UnicodeControlCharacter)] {
+        var result: [(Int, UnicodeControlCharacter)] = []
+        let end = min(NSMaxRange(range), text.length)
+        var location = max(0, range.location)
+        while location < end {
+            let found = text.rangeOfCharacter(from: characterSet, options: [], range: NSRange(location: location, length: end - location))
+            guard found.location != NSNotFound else { break }
+            if let scalar = Unicode.Scalar(text.character(at: found.location)), let character = UnicodeControlCharacter(scalar: scalar) {
+                result.append((found.location, character))
+            }
+            location = NSMaxRange(found)
+        }
+        return result
+    }
 }

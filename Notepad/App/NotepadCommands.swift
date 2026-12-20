@@ -141,6 +141,7 @@ struct NotepadCommands: Commands {
             Toggle("Toolbar", isOn: $preferences.showToolbar)
             Toggle("Word Wrap", isOn: $preferences.wordWrap)
                 .keyboardShortcut("z", modifiers: [.option, .command])
+            Toggle("Show Unicode Control Characters", isOn: $preferences.showControlCharacters)
             Divider()
         }
 

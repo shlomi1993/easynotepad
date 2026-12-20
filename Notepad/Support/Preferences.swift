@@ -72,6 +72,7 @@ final class Preferences: ObservableObject {
     @Published var fontSize: Double { didSet { set(fontSize, "fontSize") } }
     @Published var wordWrap: Bool { didSet { set(wordWrap, "wordWrap") } }
     @Published var showStatusBar: Bool { didSet { set(showStatusBar, "showStatusBar") } }
+    @Published var showControlCharacters: Bool { didSet { set(showControlCharacters, "showControlCharacters") } }
     @Published var showToolbar: Bool { didSet { set(showToolbar, "showToolbar") } }
     @Published var spellCheck: Bool { didSet { set(spellCheck, "spellCheck") } }
     @Published var autocorrect: Bool { didSet { set(autocorrect, "autocorrect") } }
@@ -100,6 +101,7 @@ final class Preferences: ObservableObject {
         fontSize = defaults.object(forKey: "np.fontSize") == nil ? 13 : max(6, defaults.double(forKey: "np.fontSize"))
         wordWrap = bool("wordWrap", true)
         showStatusBar = bool("showStatusBar", true)
+        showControlCharacters = bool("showControlCharacters", false)
         showToolbar = bool("showToolbar", true)
         spellCheck = bool("spellCheck", true)
         autocorrect = bool("autocorrect", false)

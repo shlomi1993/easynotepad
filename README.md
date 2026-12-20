@@ -39,7 +39,8 @@ The screenshots are taken by a UI test (`scripts/screenshots.sh`).
 - Mixed Hebrew, Arabic, English and numbers lay out by the Unicode
   Bidirectional Algorithm.
 - Insert LRM, RLM, ALM, LRE, RLE, PDF, LRO, RLO, LRI, RLI, FSI, PDI, ZWJ and
-  ZWNJ from the Format menu or the editor's context menu.
+  ZWNJ from the Format menu or the editor's context menu, and show where
+  they are (View → Show Unicode Control Characters).
 - Each tab keeps its own direction, also across relaunches, and new documents
   use a default direction you choose.
 - Opt-in: switch the keyboard layout when the direction changes, or change the
@@ -175,8 +176,8 @@ Settings → Privacy & Security.
 - **Hebrew in the default font.** SF Mono has no Hebrew letters, and no
   installed monospaced font has both Latin and Hebrew in one design. Hebrew is
   drawn in Courier New so columns stay aligned. Choose any font with ⌘T.
-- Not built: Show Unicode control characters, dragging a tab out into a new
-  window, Alt+X, and Page Setup header and footer codes.
+- Not built: dragging a tab out into a new window, Alt+X, and Page Setup
+  header and footer codes.
 
 ## Name
 
