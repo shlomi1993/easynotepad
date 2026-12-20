@@ -9,16 +9,23 @@ It is written in Swift with SwiftUI around an AppKit `NSTextView` (TextKit 2),
 has no third-party dependencies, runs in the App Sandbox, and never asks for a
 permission.
 
+<p align="center">
+  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg"><img alt="Download the .dmg for macOS" src="https://img.shields.io/badge/Download-.dmg_for_macOS-0A84FF?style=for-the-badge&labelColor=1C1C1E&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMSAzaDJ2MTAuMTdsMy41OS0zLjU4TDE4IDExbC02IDYtNi02IDEuNDEtMS40MUwxMSAxMy4xN1Yzek01IDE5aDE0djJINXoiLz48L3N2Zz4=" height="40"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/shlomi1993/notepad-for-macos?style=flat-square&label=release&color=0A84FF"></a>
+  <a href="https://github.com/shlomi1993/notepad-for-macos/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/shlomi1993/notepad-for-macos/total?style=flat-square&color=0A84FF"></a>
+  <img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-555?style=flat-square">
+  <img alt="Apple silicon and Intel" src="https://img.shields.io/badge/Apple_silicon_%2B_Intel-universal-555?style=flat-square">
+  <a href="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml/badge.svg"></a>
+</p>
+
 | Light | Dark |
 |---|---|
 | ![Mixed English and Hebrew text, left to right, light mode](docs/screenshots/light-ltr.png) | ![Mixed English and Hebrew text, left to right, dark mode](docs/screenshots/dark-ltr.png) |
 | ![The same text right to left, light mode](docs/screenshots/light-rtl.png) | ![The same text right to left, dark mode](docs/screenshots/dark-rtl.png) |
 
 The screenshots are taken by a UI test (`scripts/screenshots.sh`).
-
-**[Download Notepad for macOS](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg)**
-(disk image, macOS 14 or later, Apple silicon and Intel) ·
-[all releases](https://github.com/shlomi1993/notepad-for-macos/releases)
 
 ## Features
 
