@@ -96,6 +96,8 @@ struct StatusBarView: View {
 struct DirectionToggle: View {
     @ObservedObject var tab: TabModel
     let paragraphDirection: WritingDirection
+    /// Observed so the label and help follow Settings changes at once.
+    @ObservedObject private var preferences = Preferences.shared
 
     var body: some View {
         Button {
@@ -118,7 +120,7 @@ struct DirectionToggle: View {
         }
         .buttonStyle(.plain)
         .help(
-            "Writing direction. Click to switch (\(Preferences.shared.shortcut(for: .toggle))). Ctrl+Left Shift: left to right, Ctrl+Right Shift: right to left."
+            "Writing direction. Click to switch (\(preferences.shortcut(for: .toggle))). Ctrl+Left Shift: left to right, Ctrl+Right Shift: right to left."
         )
         .accessibilityLabel("Writing direction: \(tab.direction.displayName)")
         .accessibilityHint("Switches the writing direction")
@@ -126,7 +128,7 @@ struct DirectionToggle: View {
     }
 
     private var label: String {
-        if Preferences.shared.directionMode == .autoPerParagraph, paragraphDirection != tab.direction {
+        if preferences.directionMode == .autoPerParagraph, paragraphDirection != tab.direction {
             return "\(tab.direction.shortLabel) · ¶ \(paragraphDirection.shortLabel)"
         }
         return tab.direction.shortLabel

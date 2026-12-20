@@ -180,10 +180,6 @@ mode, RTL needs an external keyboard with a Right Control key.
 
 ## Other gaps
 
-- **Ln/Col with a backward selection** shows the end of the selection, not
-  the end the caret is on. AppKit does not say which end of a selection is the
-  active one.
-
 - **Tab switching** was not timed. Switching swaps in a text view that already
   exists, without reloading or laying out text again.
 - **Performance** was measured on a Debug build of the app with NotepadCore
