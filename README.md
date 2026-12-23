@@ -10,17 +10,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/EasyNotepad.dmg">
+  <a href="https://github.com/shlomi1993/easynotepad/releases/latest/download/EasyNotepad.dmg">
     <img src="https://img.shields.io/badge/Download_for_macOS-EasyNotepad.dmg-0A84FF?style=for-the-badge" alt="Download EasyNotepad.dmg" height="48">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest"><img src="https://img.shields.io/github/v/release/shlomi1993/notepad-for-macos?style=flat-square&label=latest&color=0A84FF" alt="Latest release"></a>
-  <a href="https://github.com/shlomi1993/notepad-for-macos/releases"><img src="https://img.shields.io/github/downloads/shlomi1993/notepad-for-macos/total?style=flat-square&label=downloads&color=0A84FF" alt="Total downloads"></a>
-  <a href="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml"><img src="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/shlomi1993/easynotepad/releases/latest"><img src="https://img.shields.io/github/v/release/shlomi1993/easynotepad?style=flat-square&label=latest&color=0A84FF" alt="Latest release"></a>
+  <a href="https://github.com/shlomi1993/easynotepad/releases"><img src="https://img.shields.io/github/downloads/shlomi1993/easynotepad/total?style=flat-square&label=downloads&color=0A84FF" alt="Total downloads"></a>
+  <a href="https://github.com/shlomi1993/easynotepad/actions/workflows/ci.yml"><img src="https://github.com/shlomi1993/easynotepad/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="#development"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square" alt="Swift 5"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/shlomi1993/notepad-for-macos?style=flat-square&color=555" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/shlomi1993/easynotepad?style=flat-square&color=555" alt="MIT license"></a>
   <a href="docs/prompt.md"><img src="https://img.shields.io/badge/built_with-Claude_Code-D97757?style=flat-square" alt="Built with Claude Code"></a>
 </p>
 
@@ -147,7 +147,7 @@ Mac, the Mac meaning wins: Replace is ⌥⌘F because ⌘H hides the app.
 
 ## Install
 
-1. [Download the disk image](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/EasyNotepad.dmg).
+1. [Download the disk image](https://github.com/shlomi1993/easynotepad/releases/latest/download/EasyNotepad.dmg).
    It needs macOS 14 or later, on Apple silicon or Intel.
 2. Open it and drag **EasyNotepad** onto **Applications**.
 3. The first time you open the app, macOS blocks it, because the app is not
@@ -167,12 +167,12 @@ settings are kept.
 
 The first 1.0.0 download, available for a few hours on December 20, 2026,
 had a signing bug that made it quit as soon as it started.
-[Download EasyNotepad](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/EasyNotepad.dmg)
+[Download EasyNotepad](https://github.com/shlomi1993/easynotepad/releases/latest/download/EasyNotepad.dmg)
 and delete the old **Notepad** from Applications. Your tabs and settings are
 kept.
 
 If the new download also shows this message, please
-[open an issue](https://github.com/shlomi1993/notepad-for-macos/issues) and
+[open an issue](https://github.com/shlomi1993/easynotepad/issues) and
 attach the newest `EasyNotepad-….ips` file from `~/Library/Logs/DiagnosticReports`.
 
 </details>
@@ -246,8 +246,8 @@ the project layout.
 ## About
 
 **The name.** "Notepad" is an ordinary word for a pad of writing paper, used by
-many unrelated editors. The app was first released as "Notepad for macOS", so
-the repository and the code still use that name. The app does not use
+many unrelated editors. The app was first released as "Notepad for macOS", and
+its code still uses the name Notepad. The app does not use
 Microsoft's icons, fonts or artwork, and its icon is original. Inside the
 app, "Windows" appears only in technical names, such as the Windows-1255
 encoding and the "Windows (CRLF)" line ending.
