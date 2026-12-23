@@ -1,6 +1,6 @@
 # Parity with Windows 11 Notepad
 
-This document lists how Notepad for macOS compares with Windows 11 Notepad,
+This document lists how EasyNotepad compares with Windows 11 Notepad,
 feature by feature. The Windows behaviour comes from the sources in
 [research.md](research.md); I had no Windows machine, so the comparison is
 against those sources, not against side-by-side screenshots. Where a source was

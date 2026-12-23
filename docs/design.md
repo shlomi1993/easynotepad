@@ -1,4 +1,4 @@
-# Design: Notepad for macOS
+# Design: EasyNotepad
 
 This document describes the design that `research.md` led to. It covers the
 modules, the direction feature, the editor, encodings, session restore, and the
@@ -16,7 +16,7 @@ plug-ins.
 ## 2. Modules
 
 ```
-┌───────────────────────────── Notepad.app (UI) ─────────────────────────────┐
+┌─────────────────────────── EasyNotepad.app (UI) ───────────────────────────┐
 │ SwiftUI: App + Commands (menus), Settings scene, TabBar, Toolbar row,      │
 │          StatusBar, FindBar, Go To sheet, dialogs                           │
 │ AppKit:  WindowController (NSWindow + NSHostingView), EditorTextView        │

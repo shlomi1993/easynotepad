@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="Notepad/Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" alt="Notepad for macOS icon" width="80">
+  <img src="Notepad/Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" alt="EasyNotepad icon" width="80">
 </p>
 
-<h1 align="center">Notepad for macOS</h1>
+<h1 align="center">EasyNotepad</h1>
 
 <p align="center">
   <b>A native Mac text editor inspired by Windows 11 Notepad.</b><br>
@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg">
-    <img src="https://img.shields.io/badge/Download_for_macOS-Notepad--for--macOS.dmg-0A84FF?style=for-the-badge" alt="Download Notepad-for-macOS.dmg" height="48">
+  <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/EasyNotepad.dmg">
+    <img src="https://img.shields.io/badge/Download_for_macOS-EasyNotepad.dmg-0A84FF?style=for-the-badge" alt="Download EasyNotepad.dmg" height="48">
   </a>
 </p>
 
@@ -147,12 +147,16 @@ Mac, the Mac meaning wins: Replace is ⌥⌘F because ⌘H hides the app.
 
 ## Install
 
-1. [Download the disk image](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg).
+1. [Download the disk image](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/EasyNotepad.dmg).
    It needs macOS 14 or later, on Apple silicon or Intel.
-2. Open it and drag **Notepad** onto **Applications**.
+2. Open it and drag **EasyNotepad** onto **Applications**.
 3. The first time you open the app, macOS blocks it, because the app is not
    notarized by Apple. Go to System Settings → Privacy & Security and choose
    **Open Anyway**.
+
+**Had it when it was called Notepad for macOS?** Quit the app, install
+EasyNotepad, then delete the old **Notepad** from Applications. Your tabs and
+settings are kept.
 
 ## Troubleshooting
 
@@ -163,18 +167,18 @@ Mac, the Mac meaning wins: Replace is ⌥⌘F because ⌘H hides the app.
 
 The first 1.0.0 download, available for a few hours on December 20, 2026,
 had a signing bug that made it quit as soon as it started.
-[Download it again](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg)
-and drag it onto **Applications**, replacing the old copy. Your tabs and
-settings are kept.
+[Download EasyNotepad](https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/EasyNotepad.dmg)
+and delete the old **Notepad** from Applications. Your tabs and settings are
+kept.
 
 If the new download also shows this message, please
 [open an issue](https://github.com/shlomi1993/notepad-for-macos/issues) and
-attach the newest `Notepad-….ips` file from `~/Library/Logs/DiagnosticReports`.
+attach the newest `EasyNotepad-….ips` file from `~/Library/Logs/DiagnosticReports`.
 
 </details>
 
 <details>
-<summary>“Notepad Not Opened” or “Apple could not verify Notepad”</summary>
+<summary>“EasyNotepad Not Opened” or “Apple could not verify EasyNotepad”</summary>
 
 <br>
 
@@ -182,14 +186,14 @@ This is expected the first time, because the app is not notarized by Apple.
 
 1. Click **Done** (not **Move to Trash**).
 2. Open System Settings → Privacy & Security.
-3. Scroll down to the message about Notepad and click **Open Anyway**.
+3. Scroll down to the message about EasyNotepad and click **Open Anyway**.
 
 You only need to do this once.
 
 </details>
 
 <details>
-<summary>“Notepad is damaged and can't be opened”</summary>
+<summary>“EasyNotepad is damaged and can't be opened”</summary>
 
 <br>
 
@@ -197,7 +201,7 @@ macOS can say this about a downloaded app that isn't notarized. Move the app
 to **Applications**, then run this in Terminal:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/Notepad.app
+xattr -dr com.apple.quarantine /Applications/EasyNotepad.app
 ```
 
 </details>
@@ -216,7 +220,7 @@ xattr -dr com.apple.quarantine /Applications/Notepad.app
   Left Ctrl + Right Shift. Check that **Right Option works as Right Control**
   is on in Settings → Writing Direction.
 - Apps that remap keys, such as Karabiner-Elements, can hide the chord from
-  Notepad. Try with them paused.
+  EasyNotepad. Try with them paused.
 - The menu shortcuts always work: ⌃⌘L, ⌃⌘R and ⌃⌘T.
 
 </details>
@@ -242,8 +246,9 @@ the project layout.
 ## About
 
 **The name.** "Notepad" is an ordinary word for a pad of writing paper, used by
-many unrelated editors, and "for macOS" says where it runs. The app does not
-use Microsoft's icons, fonts or artwork, and its icon is original. Inside the
+many unrelated editors. The app was first released as "Notepad for macOS", so
+the repository and the code still use that name. The app does not use
+Microsoft's icons, fonts or artwork, and its icon is original. Inside the
 app, "Windows" appears only in technical names, such as the Windows-1255
 encoding and the "Windows (CRLF)" line ending.
 
