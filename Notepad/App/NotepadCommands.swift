@@ -214,7 +214,7 @@ enum AboutPanel {
         let credits = NSMutableAttributedString(
             string:
                 "A plain-text editor with Ctrl+Shift writing direction switching.\n\n"
-                + "Independent open-source project. Not affiliated with or endorsed by Microsoft.\n"
+                + "Independent open-source project. Not affiliated with or endorsed by Microsoft or Apple.\n"
                 + "MIT License.",
             attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor])
         credits.setAlignment(.center, range: NSRange(location: 0, length: credits.length))
