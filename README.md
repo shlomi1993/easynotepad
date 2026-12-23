@@ -5,22 +5,21 @@
 <h1 align="center">Notepad for macOS</h1>
 
 <p align="center">
-  <b>Windows 11 Notepad, rebuilt as a native Mac app.</b><br>
+  <b>A native Mac text editor inspired by Windows 11 Notepad.</b><br>
   Tabs, session restore and Ctrl + Shift writing-direction switching, in Swift, SwiftUI and AppKit.
 </p>
 
 <p align="center">
   <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest/download/Notepad-for-macOS.dmg">
-    <img src="https://img.shields.io/badge/Download_for_macOS-Notepad--for--macOS.dmg-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="Download Notepad-for-macOS.dmg" height="48">
+    <img src="https://img.shields.io/badge/Download_for_macOS-Notepad--for--macOS.dmg-0A84FF?style=for-the-badge" alt="Download Notepad-for-macOS.dmg" height="48">
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/shlomi1993/notepad-for-macos/releases/latest"><img src="https://img.shields.io/github/v/release/shlomi1993/notepad-for-macos?style=flat-square&label=latest&color=0A84FF" alt="Latest release"></a>
+  <a href="https://github.com/shlomi1993/notepad-for-macos/releases"><img src="https://img.shields.io/github/downloads/shlomi1993/notepad-for-macos/total?style=flat-square&label=downloads&color=0A84FF" alt="Total downloads"></a>
   <a href="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml"><img src="https://github.com/shlomi1993/notepad-for-macos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/macOS-14%2B-555?style=flat-square" alt="macOS 14 or later">
-  <img src="https://img.shields.io/badge/Apple_silicon_%7C_Intel-universal-555?style=flat-square" alt="Universal: Apple silicon and Intel">
-  <img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift 5">
+  <a href="#development"><img src="https://img.shields.io/badge/Swift-5-F05138?style=flat-square" alt="Swift 5"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/shlomi1993/notepad-for-macos?style=flat-square&color=555" alt="MIT license"></a>
   <a href="docs/prompt.md"><img src="https://img.shields.io/badge/built_with-Claude_Code-D97757?style=flat-square" alt="Built with Claude Code"></a>
 </p>
@@ -244,10 +243,15 @@ the project layout.
 
 **The name.** "Notepad" is an ordinary word for a pad of writing paper, used by
 many unrelated editors, and "for macOS" says where it runs. The app does not
-use Microsoft's names, icons, fonts or artwork. Its icon is original, and the
-About panel states that the project is not affiliated with Microsoft. "Windows"
-appears only in technical names, such as the Windows-1255 encoding and the
-"Windows (CRLF)" line ending.
+use Microsoft's icons, fonts or artwork, and its icon is original. Inside the
+app, "Windows" appears only in technical names, such as the Windows-1255
+encoding and the "Windows (CRLF)" line ending.
+
+**Disclaimer.** This is an independent project. It is not affiliated with or
+endorsed by Microsoft or Apple. Microsoft and Windows are trademarks of the
+Microsoft group of companies. Apple, Mac and macOS are trademarks of Apple Inc.
+They are used here only to describe what the app is modeled on and what it runs
+on.
 
 **How it was built.** Claude, Anthropic's AI model, wrote the app, its tests
 and its documentation in Claude Code, from [the original prompt](docs/prompt.md).
