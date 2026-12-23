@@ -74,6 +74,25 @@ final class NotepadUITests: XCTestCase {
 
     // MARK: Tests
 
+    func testCutAndPasteWithTheKeyboardAndMenu() {
+        let pasteboard = NSPasteboard.general
+        let saved = pasteboard.string(forType: .string)
+        defer {
+            pasteboard.clearContents()
+            if let saved { pasteboard.setString(saved, forType: .string) }
+        }
+        launch()
+        editor.click()
+        editor.typeText("hello")
+        editor.typeKey("a", modifierFlags: .command)
+        editor.typeKey("x", modifierFlags: .command)
+        XCTAssertEqual(editor.value as? String, "")
+        editor.typeKey("v", modifierFlags: .command)
+        XCTAssertEqual(editor.value as? String, "hello")
+        menu("Edit", "Paste")
+        XCTAssertEqual(editor.value as? String, "hellohello")
+    }
+
     func testLaunchesWithOneUntitledTab() {
         launch()
         XCTAssertTrue(app.buttons["new-tab"].exists)

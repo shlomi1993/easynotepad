@@ -186,8 +186,24 @@ final class EditorTextView: NSTextView {
         return super.performDragOperation(sender)
     }
 
-    override func paste(_ sender: Any?) {
-        pasteAsPlainText(sender)
+    // The view is not rich text, so the standard paste inserts plain text.
+    // NSTextView's own pasteAsPlainText does nothing here: it looks for the
+    // old pasteboard type names, which readablePasteboardTypes leaves out.
+    override func pasteAsPlainText(_ sender: Any?) {
+        paste(sender)
+    }
+
+    /// Pasted and dropped text uses LF like the rest of the document; text
+    /// copied from Windows apps can have CRLF, which saving would double. A
+    /// copied file pastes as its name, not as a file URL.
+    override func readSelection(from pasteboard: NSPasteboard, type: NSPasteboard.PasteboardType) -> Bool {
+        guard let text = pasteboard.string(forType: .string), type != .string || text.utf8.contains(0x0D) else {
+            return super.readSelection(from: pasteboard, type: type)
+        }
+        let normalized = NSPasteboard.withUniqueName()
+        defer { normalized.releaseGlobally() }
+        normalized.setString(LineEnding.normalizeToLF(text), forType: .string)
+        return super.readSelection(from: normalized, type: .string)
     }
 
     // MARK: Caret movement

@@ -35,6 +35,7 @@
 		6E11761680849085D2A29EDB /* TextEncoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EBF6EC66C6B7361233038E8 /* TextEncoding.swift */; };
 		70297D4AB3D16236D28CA0B2 /* EditorTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE4E0972E2F602CAAE076DFB /* EditorTextView.swift */; };
 		72B13642F05BBDD0135A5380 /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DB2BF2A668EC87C10428E15 /* Log.swift */; };
+		7768526244D12E7652C75B59 /* PasteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CEE9DC1277A054192085674 /* PasteTests.swift */; };
 		77F7EF9B1BDC954F31E9EF86 /* SearchEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AB3CEA70E645CFCF80BD027 /* SearchEngine.swift */; };
 		784C8C72AC903913EAB7B3C4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94EA8D9AFA2E48845CA12B02 /* SettingsView.swift */; };
 		7AEE46624599CFA192A63361 /* StatusBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA13640C50D780EC3A1650F /* StatusBarView.swift */; };
@@ -156,6 +157,7 @@
 		048562F77CD2E4A0ED0273C9 /* ToolbarRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarRowView.swift; sourceTree = "<group>"; };
 		092B94ABFF5F12C5AE695549 /* TextStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextStatistics.swift; sourceTree = "<group>"; };
 		16202C9D47D8EE1ECC2F8991 /* Printing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Printing.swift; sourceTree = "<group>"; };
+		1CEE9DC1277A054192085674 /* PasteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteTests.swift; sourceTree = "<group>"; };
 		1DB2BF2A668EC87C10428E15 /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
 		1E9CD1E0D58EAAE8134A97C2 /* NotepadCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotepadCommands.swift; sourceTree = "<group>"; };
 		25A5450F65F7C3972FA83148 /* BidiAnalyzerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BidiAnalyzerTests.swift; sourceTree = "<group>"; };
@@ -387,6 +389,7 @@
 				7A56D888DCA051AA6214B1C1 /* ChordMonitorTests.swift */,
 				6B58160A7CD9A0EF095DB23F /* DirectionEditorTests.swift */,
 				5A0EFB0ECEDBB886DFFF325E /* EditorFeatureTests.swift */,
+				1CEE9DC1277A054192085674 /* PasteTests.swift */,
 				D7552556D21400690CD5DA89 /* PerformanceTests.swift */,
 				EEB111F6C39A9646206BA4BC /* TestSupport.swift */,
 			);
@@ -648,6 +651,7 @@
 				28D28B2C83660CDCA8D47EED /* ChordMonitorTests.swift in Sources */,
 				130CB726F1820B6C80525215 /* DirectionEditorTests.swift in Sources */,
 				51E9C7A63D54D4AAD49D5345 /* EditorFeatureTests.swift in Sources */,
+				7768526244D12E7652C75B59 /* PasteTests.swift in Sources */,
 				90CA543FCD1A3FB1F4CEE8AB /* PerformanceTests.swift in Sources */,
 				88BED149E244842E63D8757A /* TestSupport.swift in Sources */,
 			);
@@ -853,7 +857,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
@@ -869,7 +873,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -974,7 +978,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
@@ -996,7 +1000,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
