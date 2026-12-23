@@ -125,10 +125,10 @@ final class DirectionEditorTests: XCTestCase {
         let h = TabHarness(text: "hello\nשלום", direction: .leftToRight, mode: .document)
         XCTAssertEqual(h.paragraphStyles().map(\.direction), [.leftToRight, .leftToRight])
         h.preferences.directionMode = .autoPerParagraph
-        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        h.wait { h.paragraphStyles().map(\.direction) == [.leftToRight, .rightToLeft] }
         XCTAssertEqual(h.paragraphStyles().map(\.direction), [.leftToRight, .rightToLeft])
         h.preferences.directionMode = .document
-        RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        h.wait { h.paragraphStyles().map(\.direction) == [.leftToRight, .leftToRight] }
         XCTAssertEqual(h.paragraphStyles().map(\.direction), [.leftToRight, .leftToRight])
     }
 

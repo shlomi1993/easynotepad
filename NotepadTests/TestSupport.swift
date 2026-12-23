@@ -53,6 +53,15 @@ final class TabHarness {
         RunLoop.main.run(until: Date().addingTimeInterval(0.01))
     }
 
+    /// Runs the main loop until `condition` holds, for changes the app applies
+    /// asynchronously. Gives up after `timeout` seconds; assert the result after.
+    func wait(timeout: TimeInterval = 5, until condition: () -> Bool) {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !condition(), Date() < deadline {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.01))
+        }
+    }
+
     /// Writing direction and alignment of every paragraph.
     func paragraphStyles() -> [(range: NSRange, direction: NSWritingDirection, alignment: NSTextAlignment)] {
         BidiAnalyzer.paragraphRanges(in: string).compactMap { range in
