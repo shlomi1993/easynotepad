@@ -779,7 +779,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.shlomi1993.NotepadTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notepad.app/Contents/MacOS/Notepad";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EasyNotepad.app/Contents/MacOS/EasyNotepad";
 			};
 			name = Release;
 		};
@@ -796,7 +796,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.shlomi1993.NotepadTests;
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notepad.app/Contents/MacOS/Notepad";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EasyNotepad.app/Contents/MacOS/EasyNotepad";
 			};
 			name = Debug;
 		};
@@ -1020,7 +1020,8 @@
 				INFOPLIST_FILE = Notepad/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.shlomi1993.Notepad;
-				PRODUCT_NAME = Notepad;
+				PRODUCT_MODULE_NAME = Notepad;
+				PRODUCT_NAME = EasyNotepad;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -1078,7 +1079,8 @@
 				INFOPLIST_FILE = Notepad/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.shlomi1993.Notepad;
-				PRODUCT_NAME = Notepad;
+				PRODUCT_MODULE_NAME = Notepad;
+				PRODUCT_NAME = EasyNotepad;
 				SDKROOT = macosx;
 			};
 			name = Debug;

@@ -33,10 +33,26 @@ jobs:
         run: |
           version=${GITHUB_REF_NAME#v}
           # Unversioned copies keep the README's "latest" download links stable.
-          cp "dist/Notepad-for-macOS-$version.dmg" dist/Notepad-for-macOS.dmg
-          cp "dist/Notepad-for-macOS-$version.zip" dist/Notepad-for-macOS.zip
+          cp "dist/EasyNotepad-$version.dmg" dist/EasyNotepad.dmg
+          cp "dist/EasyNotepad-$version.zip" dist/EasyNotepad.zip
           (cd dist && shasum -a 256 *.dmg *.zip > SHA256SUMS.txt)
-          gh release create "$GITHUB_REF_NAME" \
-            "dist/Notepad-for-macOS-$version.dmg" "dist/Notepad-for-macOS-$version.zip" \
-            dist/Notepad-for-macOS.dmg dist/Notepad-for-macOS.zip dist/SHA256SUMS.txt \
-            --title "Notepad for macOS $version" --generate-notes
+          files=("dist/EasyNotepad-$version.dmg" "dist/EasyNotepad-$version.zip"
+            dist/EasyNotepad.dmg dist/EasyNotepad.zip dist/SHA256SUMS.txt)
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # Publishing the same version again: rename files with the same
+            # name instead of replacing them, which would lose their counts.
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME" \
+              --jq '.assets[] | "\(.id) \(.created_at[:10]) \(.name)"' |
+              while read -r id day name; do
+                for file in "${files[@]}"; do
+                  if [ "$(basename "$file")" = "$name" ]; then
+                    gh api -X PATCH "repos/$GITHUB_REPOSITORY/releases/assets/$id" \
+                      -f name="old-$day-$name" --silent </dev/null
+                  fi
+                done
+              done
+            gh release upload "$GITHUB_REF_NAME" "${files[@]}"
+          else
+            gh release create "$GITHUB_REF_NAME" "${files[@]}" \
+              --title "EasyNotepad $version" --generate-notes
+          fi

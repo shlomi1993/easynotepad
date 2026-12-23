@@ -17,7 +17,7 @@ enum FileAccess {
             switch self {
             case .tooLarge(let size):
                 let formatted = ByteCountFormatter.string(fromByteCount: size, countStyle: .file)
-                return "This file is too large to open (\(formatted)). Notepad opens files up to 1 GB."
+                return "This file is too large to open (\(formatted)). EasyNotepad opens files up to 1 GB."
             case let .unreadable(url, error):
                 return "“\(url.lastPathComponent)” couldn’t be opened. \(error.localizedDescription)"
             case let .unwritable(url, error):

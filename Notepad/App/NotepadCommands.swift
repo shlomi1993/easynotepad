@@ -12,7 +12,7 @@ struct NotepadCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .appInfo) {
-            Button("About Notepad for macOS") { AboutPanel.show() }
+            Button("About EasyNotepad") { AboutPanel.show() }
         }
 
         // MARK: File
@@ -219,7 +219,7 @@ enum AboutPanel {
             attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor])
         credits.setAlignment(.center, range: NSRange(location: 0, length: credits.length))
         NSApp.orderFrontStandardAboutPanel(options: [
-            .applicationName: "Notepad for macOS",
+            .applicationName: "EasyNotepad",
             .credits: credits,
         ])
         NSApp.activate(ignoringOtherApps: true)

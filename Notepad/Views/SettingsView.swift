@@ -27,7 +27,7 @@ private struct GeneralSettings: View {
             Picker("App theme", selection: $preferences.theme) {
                 ForEach(AppTheme.allCases) { Text($0.title).tag($0) }
             }
-            Picker("When Notepad starts", selection: $preferences.startup) {
+            Picker("When EasyNotepad starts", selection: $preferences.startup) {
                 ForEach(StartupBehavior.allCases) { Text($0.title).tag($0) }
             }
             Picker("Opening files", selection: $preferences.openFilesIn) {

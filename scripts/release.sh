@@ -13,7 +13,7 @@ xcodebuild -project Notepad.xcodeproj -scheme Notepad -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath "$DERIVED" \
     ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO build | tail -1
 
-APP="$DERIVED/Build/Products/Release/Notepad.app"
+APP="$DERIVED/Build/Products/Release/EasyNotepad.app"
 VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Contents/Info.plist")
 
 codesign --verify --deep --strict "$APP"
@@ -23,7 +23,7 @@ codesign -d --entitlements - "$APP" 2>/dev/null | grep -q "com.apple.security.ap
 # (such as library validation refusing the embedded framework) only shows up
 # at launch, never in the Debug builds the tests use. -UITesting gives it
 # private preferences and session, so the user's own are left alone.
-"$APP/Contents/MacOS/Notepad" -UITesting >/dev/null 2>&1 &
+"$APP/Contents/MacOS/EasyNotepad" -UITesting >/dev/null 2>&1 &
 SMOKE_PID=$!
 sleep 8
 if ! kill -0 "$SMOKE_PID" 2>/dev/null; then
@@ -36,17 +36,17 @@ wait "$SMOKE_PID" 2>/dev/null || true
 echo "Launch check passed"
 
 mkdir -p dist
-ZIP="dist/Notepad-for-macOS-$VERSION.zip"
+ZIP="dist/EasyNotepad-$VERSION.zip"
 rm -f "$ZIP"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
 
-DMG="dist/Notepad-for-macOS-$VERSION.dmg"
+DMG="dist/EasyNotepad-$VERSION.dmg"
 STAGING=$(mktemp -d)
 trap 'rm -rf "$STAGING"' EXIT
-ditto "$APP" "$STAGING/Notepad.app"
+ditto "$APP" "$STAGING/EasyNotepad.app"
 ln -s /Applications "$STAGING/Applications"
 rm -f "$DMG"
-hdiutil create -quiet -volname "Notepad for macOS $VERSION" -srcfolder "$STAGING" \
+hdiutil create -quiet -volname "EasyNotepad $VERSION" -srcfolder "$STAGING" \
     -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
 hdiutil verify -quiet "$DMG"
 

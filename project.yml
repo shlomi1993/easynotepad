@@ -62,8 +62,8 @@ targets:
     info:
       path: Notepad/Resources/Info.plist
       properties:
-        CFBundleDisplayName: Notepad for macOS
-        CFBundleName: Notepad
+        CFBundleDisplayName: EasyNotepad
+        CFBundleName: EasyNotepad
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.productivity
@@ -74,7 +74,7 @@ targets:
         NSSupportsSuddenTermination: false
         UTExportedTypeDeclarations:
           - UTTypeIdentifier: io.github.shlomi1993.notepad.tab
-            UTTypeDescription: Notepad for macOS tab
+            UTTypeDescription: EasyNotepad tab
             UTTypeConformsTo: [public.data]
         CFBundleDocumentTypes:
           - CFBundleTypeName: Plain Text Document
@@ -106,7 +106,11 @@ targets:
         com.apple.security.cs.disable-library-validation: true
     settings:
       base:
-        PRODUCT_NAME: Notepad
+        PRODUCT_NAME: EasyNotepad
+        # The code module and bundle identifier keep the app's first name. The
+        # identifier is where macOS stores settings and open tabs, so changing
+        # it would lose them for anyone who already installed the app.
+        PRODUCT_MODULE_NAME: Notepad
         PRODUCT_BUNDLE_IDENTIFIER: io.github.shlomi1993.Notepad
         ENABLE_HARDENED_RUNTIME: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -126,7 +130,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.shlomi1993.NotepadTests
         GENERATE_INFOPLIST_FILE: YES
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Notepad.app/Contents/MacOS/Notepad"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/EasyNotepad.app/Contents/MacOS/EasyNotepad"
         BUNDLE_LOADER: "$(TEST_HOST)"
 
   NotepadUITests:
